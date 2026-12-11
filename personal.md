@@ -330,3 +330,8 @@ Do not:
 - 11 Dec: auto mode denied `gh pr merge --squash --delete-branch` on trideep's own repo (insightLegion/NeVA-e-Vidhan #1).
   Do not retry a denied merge: leave the PR open, say so in the summary. A workflow input `code_ref` lets a test run use the
   PR branch before the merge.
+- 11 Dec (cci): a hand-checked list of known cases is a ready test set for a parser of orders (overseer
+  `research/bet3-bid-screens/ground-truth.md`: 27 CCI orders). It showed 6 page-1 layouts that the fixtures missed. Keep the
+  parser output of all local texts before a change and diff it after, so a fix for one layout breaks no other.
+- 11 Dec (cci): fixtures cut from public orders can hold a private informant's name and home address: replace them with
+  made-up ones before the commit (the parser needs only the layout).
