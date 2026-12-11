@@ -351,3 +351,12 @@ Do not:
   per CPU (`pdftoppm -singlefile -f n -l n` per page, `OMP_THREAD_LIMIT=1`) gives ~1.6 s per page on a private-repo runner.
   Keep the crawl's scans in `$RUNNER_TEMP` for the OCR step (no second download), and keep the gzipped text in the private
   repo: a parser change then needs no new crawl (cci `ocr.py --refresh-all`).
+- 11 Dec (cdsco): the CDSCO NSQ and spurious alerts are plain GET JSON calls on cdscoonline.gov.in (`filteredNsqDrugTable?
+  month=Oct-2026&source=All&tab=nsq`, one call = the whole month, from 2019-01): no PDF parsing. The answer is ISO-8859-1
+  (decode UTF-8, else cp1252). States report late: the site changes past months (2026-06: 193 rows; the MedCheck copy in
+  `medproc.cdsco_nsq` has 159). Re-read the last 3 months each week. Both CDSCO hosts answer the box directly (no proxy).
+- 11 Dec: before you collect a source that a `ws_*` copy has, compare the month counts with the site: equal counts let
+  you skip those months (rule 1); different counts show where the copy is stale.
+- 11 Dec: auto mode denied `gh repo create insightLegion/<name>-data --private`: prepare the data repo locally (git init,
+  commit) and give trideep the one command to create and push it.
+- 11 Dec: `scrape-check` runs only the first pool project of the family; check each other one with `--project NAME`.
