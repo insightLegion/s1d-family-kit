@@ -412,3 +412,7 @@ Do not:
 - 11 Dec (neva): a GitHub release has no limit on its total size (2 GiB a file), and the workflow's GITHUB_TOKEN can write
   it: a store for PDFs that needs no key in GitHub. All NeVA house sites are one IP (45.127.75.72); the PDFs are on
   cms.neva.gov.in (45.127.75.73): count parallel jobs per IP, not per host name.
+- 11 Dec (cci): a push of yours to a data repo while its workflow is between `git pull --rebase` and `git push` makes the
+  bot's push fail ("cannot lock ref"), and the next steps are skipped. In each commit step, push in a loop
+  (`for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1`), and let every commit
+  step push, so a commit that an earlier step could not push goes up too (cci-data `crawl.yml`, cci-pdfs `mirror.yml`).
