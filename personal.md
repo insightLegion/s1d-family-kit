@@ -327,3 +327,6 @@ Do not:
 - 11 Dec (cci): a clone of family-template has `origin` = the template and tracks `__pycache__/crawl.cpython-312.pyc`:
   rename the remote and `git rm --cached` the folder. The hub's repo starts from a new single commit: push local work
   with `git rebase --onto origin/main <template commit> main`.
+- 11 Dec: auto mode denied `gh pr merge --squash --delete-branch` on trideep's own repo (insightLegion/NeVA-e-Vidhan #1).
+  Do not retry a denied merge: leave the PR open, say so in the summary. A workflow input `code_ref` lets a test run use the
+  PR branch before the merge.
