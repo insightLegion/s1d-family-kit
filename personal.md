@@ -372,3 +372,9 @@ Do not:
 - 11 Dec: the box has an Indian IP, GitHub's runners do not. A site that answers the box can still refuse the runners: look
   at the first `check` run (n_http 0, ~110 s an item = connect timeouts) before you build a GitHub-mode data workflow. In
   `check.yml`, run scrape-check only when a `curl -m 20` of the site answers (else a `::notice::`), so CI stays green.
+- 11 Dec (trideep): for cdsco, Sarthak gave permission: CDSCO records are public data and go to the public repo
+  `insightLegion/cdsco.gov.in-scraper` (`data/`). OCR is allowed for cdsco, on GitHub Actions. Indicator lists (name matches
+  of firms) still stay out of public repos (right of reply first).
+- 11 Dec (cdsco): no CDSCO host (cdsco.gov.in, cdscoonline, cdscomdonline, statedrugs.gov.in) answers a GitHub runner (US
+  Microsoft IPs: timeouts); web.archive.org does. Without the hub (no pool proxies), the box fetches and the runner gets the
+  files from a GitHub Release of the repo for PDF text and OCR.
