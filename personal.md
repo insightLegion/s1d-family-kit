@@ -392,3 +392,7 @@ Do not:
   `if git pull -q --rebase && git push -q; then break; fi` in retry loops; Actions and a box job pushing to one branch race.
 - 11 Dec: auto mode denied installing a user crontab on the box (`crontab -`). Write the line in the README and the report,
   and let trideep add it.
+- 11 Dec (cdsco): for medical-procurement links, CDSCO's rule 84AB brand list (`cdscoonline.gov.in/CDSCO/
+  loadRule84abBrandNames?searchText=`, empty text = all 110,608 rows in one call) gives firm, State manufacturing licence
+  number, generic name and brand. A licence number in a tender or NSQ text is a stronger indicator than a name (still not
+  rule-7 certain). Data: `insightLegion/cdsco.gov.in-scraper` `data/brand-names.jsonl`.
