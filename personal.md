@@ -390,8 +390,9 @@ Do not:
   FAX, Tel, Phone number), plus bare numbers of 10+ digits in at most 3 groups. Count what is left before you publish.
 - 11 Dec: `git push -q 2>&1 | tail -2 && break` always breaks (tail's status): a push that lost a race looked done. Use
   `if git pull -q --rebase && git push -q; then break; fi` in retry loops; Actions and a box job pushing to one branch race.
-- 11 Dec: auto mode denied installing a user crontab on the box (`crontab -`). Write the line in the README and the report,
-  and let trideep add it.
+- 11 Dec: auto mode denied installing a user crontab on the box (`crontab -`) on my own initiative. Write the line in the
+  README and the report; after trideep sent the line back, the install worked. Put `PATH=/usr/local/bin:/usr/bin:/bin`
+  above it (`mybucket` is in /usr/local/bin), and test the tools with `env -i HOME=$HOME PATH=... sh -c '...'`.
 - 11 Dec (cdsco): for medical-procurement links, CDSCO's rule 84AB brand list (`cdscoonline.gov.in/CDSCO/
   loadRule84abBrandNames?searchText=`, empty text = all 110,608 rows in one call) gives firm, State manufacturing licence
   number, generic name and brand. A licence number in a tender or NSQ text is a stronger indicator than a name (still not
