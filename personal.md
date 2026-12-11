@@ -32,7 +32,7 @@ to CERT-In instead of a leak. So they stay. What a session *can* do with a sensi
 
 ## 1. The box (dev-vps-3)
 
-- Incus container, Ubuntu 24.04, on the team server dev-vps-3 (Germany). Used only by trideep. `sudo` without a password.
+- Incus container, Ubuntu 24.04, on the team server dev-vps-3 (OVH Mumbai since 2026-11-12: the box has an Indian IP, checked 11 Dec). Used only by trideep. `sudo` without a password.
 - **8 CPU, 12 GB RAM** (the kernel kills processes above that), **80 GB disk** (check with `sudo du -xsh /`; `df` shows the shared
   pool). Keep heavy jobs within that: no more than a few parallel downloads or Playwright browsers.
 - Outbound internet only, from the server's shared public IP. No inbound, no private ranges, no mail ports.
@@ -354,7 +354,8 @@ Do not:
 - 11 Dec (cdsco): the CDSCO NSQ and spurious alerts are plain GET JSON calls on cdscoonline.gov.in (`filteredNsqDrugTable?
   month=Oct-2026&source=All&tab=nsq`, one call = the whole month, from 2019-01): no PDF parsing. The answer is ISO-8859-1
   (decode UTF-8, else cp1252). States report late: the site changes past months (2026-06: 193 rows; the MedCheck copy in
-  `medproc.cdsco_nsq` has 159). Re-read the last 3 months each week. Both CDSCO hosts answer the box directly (no proxy).
+  `medproc.cdsco_nsq` has 159). Re-read the last 3 months each week. Both CDSCO hosts answer the box directly, but GitHub's runners time out
+  (90 s): pool `proxy="IN"`, and the GitHub mode runs from the box (`tools/refresh_data.sh`), not in a workflow.
 - 11 Dec: before you collect a source that a `ws_*` copy has, compare the month counts with the site: equal counts let
   you skip those months (rule 1); different counts show where the copy is stale.
 - 11 Dec: auto mode denied `gh repo create insightLegion/<name>-data --private`: prepare the data repo locally (git init,
@@ -368,3 +369,6 @@ Do not:
   show the wait as their duration: count only the jobs with a `runner_name`.
 - 11 Dec (neva): trideep moved the neva code to `/home/trideep/NeVA-e-Vidhan` (the VS Code folder, branch `neva-scraper`)
   and had `~/work/neva` and `~/work/neva-data` removed. Do not make `~/work/neva` again.
+- 11 Dec: the box has an Indian IP, GitHub's runners do not. A site that answers the box can still refuse the runners: look
+  at the first `check` run (n_http 0, ~110 s an item = connect timeouts) before you build a GitHub-mode data workflow. In
+  `check.yml`, run scrape-check only when a `curl -m 20` of the site answers (else a `::notice::`), so CI stays green.
