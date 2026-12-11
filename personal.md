@@ -341,3 +341,13 @@ Do not:
 - 11 Dec (neva): records in GitHub: JSONL packs about 7 times smaller in git (12 MB of files = 1,774 KB `diskUsage` on
   GitHub, `gh repo view --json diskUsage`). A private repo's workflows use the owner's Actions allowance (GitHub Free: $12 a
   month, about 2,000 Linux minutes; public repos run free: docs.github.com/en/billing/reference/product-usage-included).
+- 11 Dec (cci): no public code repo yet (family not on the hub) but data must be private: put the code on a `code` branch
+  of the private data repo; the data and the workflow stay on `main` and check out `ref: code` into `code/`. The bot's
+  data commits and the code pushes never meet. A push to `main` during a bot run makes the bot's push fail: put
+  `git pull --rebase` before the bot's `git push`.
+- 11 Dec (cci): the `runner` context is not allowed in a job-level `env:`; the run fails in 0 s ("workflow file issue").
+  Set such paths in a step: `echo "X=$RUNNER_TEMP/x" >> "$GITHUB_ENV"`.
+- 11 Dec (cci): OCR on a GitHub runner: `apt-get install tesseract-ocr poppler-utils` (~30 s, tesseract 5.5.0); one page
+  per CPU (`pdftoppm -singlefile -f n -l n` per page, `OMP_THREAD_LIMIT=1`) gives ~1.6 s per page on a private-repo runner.
+  Keep the crawl's scans in `$RUNNER_TEMP` for the OCR step (no second download), and keep the gzipped text in the private
+  repo: a parser change then needs no new crawl (cci `ocr.py --refresh-all`).
