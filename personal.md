@@ -335,3 +335,9 @@ Do not:
   parser output of all local texts before a change and diff it after, so a fix for one layout breaks no other.
 - 11 Dec (cci): fixtures cut from public orders can hold a private informant's name and home address: replace them with
   made-up ones before the commit (the parser needs only the layout).
+- 11 Dec (neva): BeautifulSoup `table.find_all("tr")` also gives the rows of a table inside a cell. On NeVA (Assam) the
+  form tables inside questions became false questions. Read only top-level rows (`find_all(["thead", "tbody", "tr"],
+  recursive=False)`, then their `tr` children) and keep the inner table as lines of the cell text.
+- 11 Dec (neva): records in GitHub: JSONL packs about 7 times smaller in git (12 MB of files = 1,774 KB `diskUsage` on
+  GitHub, `gh repo view --json diskUsage`). A private repo's workflows use the owner's Actions allowance (GitHub Free: $12 a
+  month, about 2,000 Linux minutes; public repos run free: docs.github.com/en/billing/reference/product-usage-included).
