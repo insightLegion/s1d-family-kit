@@ -378,3 +378,6 @@ Do not:
 - 11 Dec (cdsco): no CDSCO host (cdsco.gov.in, cdscoonline, cdscomdonline, statedrugs.gov.in) answers a GitHub runner (US
   Microsoft IPs: timeouts); web.archive.org does. Without the hub (no pool proxies), the box fetches and the runner gets the
   files from a GitHub Release of the repo for PDF text and OCR.
+- 11 Dec (neva): `scrape-check` gives the task `SCRAPE_MAX_HOURS = max(--timeout, 600)/3600` (default 600 s). A task that
+  stops new claims some minutes before its time then fails "claims the queue items: 2 of 3". Give `--timeout` of at least
+  items x item time + the margin (neva: `--items 3 --timeout 1500` for 4-5 minute items). It is a limit of the check only.
