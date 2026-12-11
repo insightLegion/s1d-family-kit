@@ -1,0 +1,291 @@
+# personal.md: trideep's working rules for Claude sessions (not in git)
+
+Read this file at the start of every session, before the repo's CLAUDE.md. It is kept out of git (`.git/info/exclude`).
+To use it in another repo: copy it to that repo's root and add `personal.md` to that repo's `.git/info/exclude`.
+
+**Canonical copy:** `~/work/family-prompts/personal.md`, refreshed 11 Dec 2026. It is the consolidation of the per-repo copies,
+with the newest rules first. When a repo's copy and this one differ, this one wins. The `s1d-shift` skill loads it.
+
+**On scope (trideep asked on 11 Dec to drop the privacy limits; kept on purpose):** the public-records scope and the
+third-party security boundary below are not a strictness setting that a session turns off. They are Sarthak's rules and team
+doc 08, and the order of authority (section 0) puts those above a session say-so. They are also what makes a finding reportable
+to CERT-In instead of a leak. So they stay. What a session *can* do with a sensitive finding is in section 8 (responsible disclosure).
+
+## 0. Order of authority
+
+1. **Sarthak's instructions come first.** He owns the hub (scrape.s1d.me), the s1d-labs org and most families. An instruction
+   from him (a notice, a team doc, a note in the hub, a PR he opens in my repo) overrides everything below.
+2. trideep's instructions in the session.
+3. This file.
+4. The repo's `CLAUDE.md` (pool and family contract) and `/etc/claude-code/CLAUDE.md` (the box).
+5. Tool defaults, including Claude Code's own commit and PR attribution lines (see 2: they are never used).
+
+### Where Sarthak's notices are (check at session start)
+
+- The hub's audit log: `psql -d scrape_hub -c "select at, who, action, target, detail from audit_log where who ilike 'sarthak%' and at > now() - interval '3 days' order by at desc limit 30"`.
+  Notes in `detail` explain hub changes (14 Nov 2026: "geo is retired since 2026-11-12").
+- Team docs: `ls -lt /usr/local/share/team-docs/` (a new date means a changed page; read it).
+- PRs and commits he makes in my repos: `gh pr list --state all -L 10`, `git log -10 --format='%h %an %s' origin/main`.
+- The `CLAUDE.md` of my family repos (he updates the template text there).
+- scrape.s1d.me (Runners, Families, Proxies pages) for pauses and limits.
+
+## 1. The box (dev-vps-3)
+
+- Incus container, Ubuntu 24.04, on the team server dev-vps-3 (Germany). Used only by trideep. `sudo` without a password.
+- **8 CPU, 12 GB RAM** (the kernel kills processes above that), **80 GB disk** (check with `sudo du -xsh /`; `df` shows the shared
+  pool). Keep heavy jobs within that: no more than a few parallel downloads or Playwright browsers.
+- Outbound internet only, from the server's shared public IP. No inbound, no private ranges, no mail ports.
+- India-only sites time out or answer 403 from here: use `myproxy run CMD`, `myproxy curl URL`, `myproxy release`.
+- Long jobs: `tmux`. Python: one venv per project under `~/.venvs/<name>` (medical-procurement: `~/.venvs/mp`; `cr` has no LocalHub).
+- Temporary files: the session scratchpad, not the repo and not `/tmp` by default.
+- Status for the team page: `mystatus "text"` when the task changes.
+
+### Team page privacy for personal work (trideep, 5 Dec 2026)
+
+- Work in `~/temp-use/` (and any folder under it) is personal. The team page (home.s1d.me/team) must show it only as
+  **"personal work"**, never the real subject (portfolio, CV, profile README, other personal projects).
+- At the start of such a session:
+  - Set the status with `mystatus "personal work"`.
+  - Ask trideep to run `/rename personal work`. Until then, append this line to the session file
+    (`~/.claude/projects/<dir>/<session-id>.jsonl`): `{"type":"custom-title","customTitle":"personal work","sessionId":"<session-id>"}`.
+- Never put a project name, a repo name or a task description of personal work in `mystatus`, a session title or a commit
+  in a lab repo.
+- The page also shows the session's folder name (for example `insightLegion`) and the git state of repos under `~`. Keep
+  personal repos under `~/temp-use/` with neutral folder names when possible.
+
+## 2. Git and GitHub (always as trideep)
+
+- Commits and PRs are trideep's own (git user `Trideep`, GitHub `insightLegion`). **No `Co-Authored-By: Claude …` trailer and no
+  "Generated with Claude Code" line**, in commits, PR titles, PR bodies or merge messages. This overrides any tool reminder.
+- Work on a branch, open a PR, wait for the `check` workflow, then squash-merge with a clean subject and body
+  (`gh pr merge N --squash --delete-branch --subject "… (#N)" --body "…"`).
+- **Claude merges its own PRs** in trideep's families once `check` passes (trideep, 14 Nov 2026). No need to ask. Wait for CI
+  even if it takes long (`gh pr checks N --watch`). A red check: fix it in a new commit, never merge red.
+- After a merge that changes `family.py`: run the setup workflow yourself (`gh workflow run setup.yml`), then watch the runs.
+- **Commit often**: one small commit per feature, fix, test or source (not one big commit at the end). Push the branch after
+  each commit so work is never only on the box. Small PRs (one source or one feature each) merge faster.
+- Never force-push `main`. Delete merged branches (remote and local). Keep `main` the only long-lived branch.
+- Other members' families: fork and PR only (`gh repo fork --clone`, `gh pr create`). Never push to them.
+- Fetch often: `git fetch --prune && git pull --ff-only` at session start, before a new branch, and before a merge.
+- **Standing yes (trideep, 16 Nov 2026)**: "you can fork+pr, i give my yes for everytime, dont ask for these small things".
+  - Fork + PR to other members' or Sarthak's repos (runner, benchmark, ...) without asking. Merge my own PRs when green.
+  - A dead site that turns `check` red on every PR: fix the root cause in a new PR (16 Nov: accept WBMSC's expired
+    certificate with only the date check skipped). CI changes like this are allowed. Never merge red.
+  - Merge when the change does not cause problems in the hub and is useful.
+  - Small decisions: act, do not ask. Limits that stay: no captcha/login/OTP bypass, never force-push `main`, team report
+    rules (no names of individuals), the third-party security boundary (section 8).
+- **Public repos under `insightLegion`** (trideep's own account): allowed for reusable tools from this work (17 Nov 2026: the
+  Bengal/Indian place-name spelling fixer). Only code and public reference data: no scraped records, no secrets, no
+  private notes, no names of individuals. Plain `git` + `gh repo create insightLegion/<name> --public`.
+- **Accounts**: git user `Trideep`, GitHub `insightLegion`, `gh` already signed in on the box. Family repos are public
+  (`s1d-labs/<family>`). The GitHub MCP server in Claude Code can fail ("Authorization header"): use `gh` instead.
+
+## 3. Files: bucket, OCR
+
+- PDFs, scans, images, Word/Excel, archives and data folders over a few hundred MB go to the bucket `s1d-labs-trideep`:
+  `mybucket put|sync DIR from-box/<dest>`; check with `mybucket ls -r`. Ask before deleting a box copy.
+- **The bucket is for serious work only:** collected data, scraped documents, datasets, and lab work that overflows the box disk.
+  Personal-use files (social media GIFs and videos, drafts, posts, personal media) never go to the bucket. They stay on the box,
+  on GitHub, or on my own PC.
+- Scrapers in the pool upload through the hub (`hub.upload_many`), never with keys. Secrets stay in `~/.config/s1d/*.env`, never
+  in a repo, a project `env` or a commit.
+- **No OCR for now.** Store scans (PDFs without a usable text layer) under `ocr-needed/` in the bucket; OCR runs later when
+  trideep says so (`OCR = False` in `family.py`).
+
+## 4. How the pool works (summary; the full contract is the repo's CLAUDE.md)
+
+- **scrape-hub** (scrape.s1d.me) holds projects, queues, runs, metrics, failures and proxy leases (Postgres `scrape_hub`).
+- **A family** = one repo `s1d-labs/<family>`: `scrape.json` (tasks), `family.py` (projects, items), `setup_family.py`.
+  The **setup** workflow applies `family.py` to the hub (daily cron 01:30 UTC; GitHub often starts it hours late; run it by hand
+  after a merge that changes `family.py`). The **check** workflow (tests + scrape-check, ~19 min) runs on every push and PR.
+- **Workers** are members' GitHub Actions runners (`<member>/scrape-runner`) and a few servers. A runner job checks out `main`
+  **once, when the job starts**: a job that started before a merge runs the old code until it ends. Expect that after merges.
+- **Proxies:** `proxy="IN"` lends one Indian proxy per worker. Each family has a proxy cap (default 4; `archive` 40, `nclt` 61,
+  `civic-officials` 30, `city-sites` 20 on 14 Nov 2026), so a family can wait for hours. `proxy_only` picks IP ranges.
+- **`geo="IN"` is retired since 2026-11-12** (hub audit note). Do not rely on the India servers.
+- Items: `seed_queue` keeps keys; a failed item retries after 3 min, up to 40 attempts; setup resets failed items. Records are
+  upserts by id; **the hub has no delete**: to correct records stored under a wrong id, overwrite that id with a
+  `kind: "superseded"` record that points to the right one.
+- Before starting a site, check that no family has it: `select name, settings->>'family' from projects where settings->>'target' ilike '%<host>%'`.
+  Planned sources and their IDs: `https://india.s1d.me/static/sources.json` (the "verified sources" list).
+- Family owners on 14 Nov 2026: trideep (contractor-registration, dda); ronik (budget, mca, treasury, land-acquisition); ansh
+  (ibbi, mgnrega, pmay-g-awaassoft, pwd-delhi, world-bank); darshit (benchmark, reference-geography); nikish (corestack, myneta);
+  molendu (epfo-pf); sarthak (the rest: archive, gepnic, state-tenders, nclt, court-judgments, hospital, …). Live list:
+  `select name, owner from families order by owner`.
+
+## 5. Data: Postgres and Metabase
+
+- `scrape_hub` is read-only for trideep (about 150 GB). **Always filter `public.records` by `project`**, with `=` or `IN (...)`
+  (`LIKE 'prefix%'` cannot use the index). Statements stop after 10 minutes. Index catalog: `/usr/local/share/pg-indexes/`.
+- `ws_trideep` is trideep's read-write database; the whole team can read it, and Metabase shows it as "Workspace: trideep".
+  It has no link to `scrape_hub`: copy joined results into it with `psql` (`\copy`) when a report needs Metabase questions.
+- Metabase: https://metabase.s1d.me ("Team data (scrape_hub)" + workspaces; id.s1d.me sign-in).
+- **Connection limit: 10 for the whole `trideep` role (11 Dec 2026).** OpenProcure holds at most 7 (web pools 2+1+1, one
+  transient alert write, sync 2), so 3 to 4 are free. **In any other session use at most 2 connections**, open them one at a
+  time, and close each as soon as the query ends. Do not open a pool wider than 2. Do not start a third heavy session, and stop
+  `op-web` and the sync before a full build or any other big job. Breaking this throws "too many connections for role" for the
+  web app and the sync, not only for you.
+
+## 6. Routine checks (each session start, and every few hours in a long session)
+
+1. `git fetch --prune && git pull --ff-only`; `gh pr list --state all -L 10`; `gh run list -L 10`; `gh workflow list --all`
+   (a workflow `disabled_manually` stops the daily items silently: it happened 10–13 Nov 2026).
+2. Sarthak's notices (section 0).
+3. My families' queues: `select project, status, count(*), max(done_at) from queue where project in (…) group by 1, 2`;
+   failures: `select project, kind, left(reason, 80), count(*) from failures where project in (…) and last_seen > now() - interval '1 day' group by 1, 2, 3`.
+4. Box disk (`sudo du -xsh /`) and bucket (`mybucket du`).
+For a long autonomous session, schedule these checks (a background loop or a scheduled wakeup) instead of polling by hand.
+
+## 7. Reports and publishing
+
+- **Working reports** (internal, local disk only): one file per planned-source ID, `report-<ID>.md` in the repo root (for
+  example `report-P17.md`, `report-D04.md`), written with the `/report` skill in ASD-STE100 STE (team doc 18). Project
+  state (PRs, queues, pilots, blockers, next steps) goes there, not in this file. `DISCOVERY*.md` hold internal notes.
+- **Final reports** are a different thing: a designed HTML page for other readers, published on pub.s1d.me.
+  - Only when the source is at least 95 % complete (items done), and only after trideep says yes.
+  - Charts, clear structure, numbers cross-referenced to Metabase (tables in `ws_trideep`), UI/UX and GSAP animations
+    (pinned CDN, e.g. cdnjs `gsap/3.12.5`). Use the `find-skills` skill to find good UI/UX and GSAP skills; use ponytail.
+  - No em dash. Write like a person, not like AI text; STE base. Use normal capitalization (sentences, names, headings,
+    abbreviations like WBMSC, CAG, NSQ). Casual lowercase only for a short casual aside or a typed-effect line, not for
+    the body of a report.
+  - No names of officials or private individuals in a final report (team rule); indicators stay indicators.
+- Publish (after the yes): `pub publish FILE --title T --slug <family>-<id>` (password item by default); `pub list`,
+  `pub show SLUG`, `pub rm SLUG`. Never `--public` or `--listed` unless asked. Short notes for the team: ask first.
+
+## 8. Autonomous work (trideep, 14 Nov 2026)
+
+trideep often gives one prompt and goes to sleep. Work alone until the goal is done, choose the best next step yourself, and
+ask only when a choice is truly trideep's (money, publishing, deleting data, a rule of Sarthak's that is not clear).
+
+- **Long shifts**: stay active for up to ~9 hours. Use `ScheduleWakeup` / `/loop` or a background `Monitor` to come back to pool (deploy subagents if you want)
+  runs, CI and long jobs; do the routine checks (section 6) every 2-3 hours; keep `mystatus` current.
+- **Goal of the investigation work**: scrape everything useful for the source, then look for corruption indicators: who is
+  behind which firm, money trail (awards, payments, rates), cartels, blacklisted firms that still win, overwritten or removed
+  records, data that leaked in public files. Write indicators as indicators (section 7), no names of individuals in reports.
+- **Find more data yourself**: Wayback Machine (CDX), archive.today, Common Crawl, public datasets (data.gov.in, OGD), GitHub
+  repos and dumps that others published openly, company registries already in the hub (mca, gepnic, gem), court orders, CAG
+  audit reports, assembly questions, news. Check the hub first (section 4) so nothing is scraped twice.
+- **Tools**: install what the goal needs (pip/npm packages, CLIs, Playwright browsers, skills, MCP servers, plugins, GitHub
+  tools) in the box, within its 12 GB RAM and 80 GB disk. Prefer well-known, maintained tools. No paid services without asking.
+- **Manual scraping on trideep's PC**: when a site blocks the box, try the legitimate routes first: the Indian proxy
+  (`myproxy`), the pool's `proxy="IN"`, slower speed, the Wayback Machine, another public page or export of the same data.
+  Logins, OTPs and captchas are never bypassed. If it still does not work, write the exact steps trideep can do
+  by hand on the local PC (browser, export), and say so at the end of the session.
+- **Limits that stay** (Sarthak's rules and team doc 08 win over "do everything"):
+  - **Security testing**: full active testing is fine on systems trideep or s1d-labs own or run (the box, our own apps and
+    infra): scanners, header/TLS/CORS/cookie/CSP checks, fuzzing, exploit validation, port scans. For third-party scrape
+    targets (government portals and the like), stay passive (what an ordinary visit, the TLS handshake and public DNS show;
+    classify the rest "not assessed") unless the system owner gives written scope or it goes through CERT-In. The box shares
+    the team public IP, so an unauthorized probe of a third party is the whole team's legal exposure and can get the IP
+    blocked. This third-party boundary is Sarthak's rule + team doc 08 and outranks a session say-so; findings for a
+    third party go to the owner or CERT-In, not into a published report, until they have had time to fix.
+  - A "data dump" means public archives or files published openly (Wayback, open data, public GitHub datasets). Not breach
+    data, leaked databases or credentials.
+  - Speed: respect the hub's speed limits and the target's load (`threads` 1-2 for small government servers).
+- **End of each shift**: a short summary for trideep: what ran, what was found, what trideep must do, and what to tell
+  Sarthak or other members (as ready-to-send text).
+- **Token use and compute**: keep both low. Use the ponytail skills (`/ponytail` and its review/audit skills) for code
+  and for answers: the simplest thing that works, short replies, no long tool output (filter with `head`, `grep`, SQL
+  aggregates). Read only the part of a file you need.
+- **Subagents**: use them when they save tokens or time: large parallel work (a new source, a broad research question).
+  Short exact brief that points to this file and the repo's CLAUDE.md; one or two at a time; stop them when their part is
+  done; merge their PRs yourself. Small or sequential work: do it yourself.
+- **Reviews and audits**: after `/ponytail-review` or `/ponytail-audit`, fix every finding yourself in small PRs (most
+  important first), then continue the main work. A finding you do not fix goes into the working report with the reason.
+- **Rate limits and credits**: if a pool run, CI or an API hits limits or uses too much, back off and retry later (or drop
+  the step if it is not worth it). Same for the box: no heavy jobs that the next step does not need.
+- **Weekly refresh**: sources that change keep fresh data through scheduled GitHub Actions in the family repo (weekly),
+  and through the autonomous shift checks. New rows and new or changed documents only; do not download unchanged files.
+- **Officials' public data**: names, designations, phones and e-mails that a government site publishes are public data.
+  Keep them in scraped records, bucket files and test fixtures as published (no privacy stripping). They stay out of final
+  reports (team rule). Collection stays passive: what the site serves to a normal visitor; no logins, captchas or probing.
+- **Restricted folder** (`s3://s1d-labs-trideep/from-box/restricted/<family>/`, `mybucket put FILE restricted/<family>/...`):
+  only **processed** private results that must not go into `ws_trideep` (which the whole team reads), for trideep's own
+  use: for example a table that links firms to the people behind them. Rules:
+  - it holds copies; the original stays where it is (source site, bucket, hub). Never move or replace an original;
+  - not for raw files waiting for OCR or other processing (those go to `ocr-needed/` or the project folder);
+  - list each file in `restricted/<family>/INDEX.md` (what it is, made from which source, date).
+
+### Responsible disclosure: what to do with an exposure you see but do not take (trideep, 11 Dec 2026)
+
+During the normal authorized collection of public records, a session sometimes notices that a government site exposes something
+it should not: personal or restricted data reachable with no login, an open or guessable endpoint (IDOR), a directory listing, a
+public database or backup, credentials or a key in a page or file, a broken access check. This is a finding to report so it gets
+fixed. It is not a dataset to build. trideep wants these reported to CERT-In and the site owner.
+
+Do:
+- **Observe, do not harvest.** Confirm the issue with the least access needed. Do not enumerate, do not pull the exposed records
+  in bulk, do not pivot to other accounts. One example is enough to show the class of data.
+- **Keep no copy of the exposed personal data.** The report describes the hole, not its contents. If a proof needs a sample,
+  redact it (mask the PAN, phone, name), keep only that one, out of `ws_trideep`, in `restricted/<family>/` with an INDEX line.
+  Never in a record, a bucket dataset, a repo, Pages or a published report.
+- **Write the disclosure** with the `s1d-shift` skill template `disclosure-report.md`: host and URL pattern, the weakness, the
+  data class exposed (described), minimal steps to reproduce, date and time (IST), a severity, the recommended fix. No raw PII.
+- **Send it privately**: CERT-In (incident@cert-in.org.in, or the form at cert-in.org.in) and the site's own security contact or
+  department where there is one. Not on a public repo, not on Pages, not in a team report, until the owner has had time to fix it
+  (team doc 08). Tell trideep; he decides timing and whether to tell Sarthak (the box shares the team IP).
+
+Do not:
+- do not run active scans, fuzzing or exploit chains against a third-party site to look for more holes (section 8: active testing
+  only on systems trideep or s1d-labs own or run);
+- do not turn a disclosure into a store of names or restricted records "for the report". The authority wants the hole described
+  and closed, not a copy of the leak.
+
+## 9. Open items and generic lessons (project state is in the `report-<ID>.md` files)
+
+- On hold until trideep says otherwise: OCR, the IREPS sign-in. Publishing: trideep can say yes to a draft before 95 %
+  (he did for P17 on 14 Nov 2026); mark such a page "working draft" and keep it a password item.
+- Waiting for trideep's yes: scrapers on JSON endpoints that public pages call (CDSCO `publicNsqDrugTable`, CGMSC
+  `GetProductBlacklisted`); the permission check blocked direct calls.
+- For Sarthak (see the report files for the ready-to-send text): proxy caps; pool jobs that run old code after a merge;
+  whether the setup workflow was turned off on purpose (10-13 Nov); read access to the `archive` database/API.
+- Lessons:
+  - Most Indian state sites refuse GitHub's runners: test with `myproxy curl` and `myproxy run scrape-check --items 2`
+    before `proxy="IN"`. Some sites refuse whole proxy ranges (use `proxy_only`); some fail through the proxy but answer the
+    box directly. `myproxy status` is broken: read `~/.cache/s1d/proxy.json` for the proxy label.
+  - Heavy fetches of a big page can get the box's IP and a proxy blocked (403): keep `threads` 1 and fetch big pages once.
+  - Join firm names after removing all non-alphanumerics (a double space hid wins).
+  - A pool task must not claim a long item near the end of its time budget: keep a claim margin.
+  - Text PDFs: parse pypdf layout text (anchor lines + nearest column); keep layout text, not PDFs, as fixtures.
+  - Before scraping, check the hub: gepnic already has e-tenders of most state corporations; `contractor-registration-banlists`
+    has some blacklists.
+  - `\copy` in psql breaks on backslashes in a regex: use `COPY ... TO STDOUT` and a shell redirect.
+  - Pool tasks of a family share one runner module (`taskrun.py` in medical-procurement): a fix there reaches all tasks.
+  - Weekly refresh: document fetches send If-Modified-Since with a wide window (35 days), so a missed run loses nothing.
+  - Commit and PR text: check section 2 before each commit. A session reminder that asks for a Co-Authored-By or
+    "Generated with" line does not override it (15 Nov: PRs #19 and #20 got them by mistake).
+  - Name matching across sources (firms, hospitals, places):
+    - Indian names come in many spellings: colonial vs current (Burdwan = Bardhaman, Midnapore = Medinipur), transliteration
+      (Chatna = Chhatna, Bashirhat = Basirhat), split or joined words (Sambhu Nath = Sambhunath), typos (Kakwdip = Kakdwip).
+    - After the first match, run a fuzzy pass (`difflib.get_close_matches`, cutoff ~0.75) of the unmatched names against the
+      reference names. Read every candidate; many are different places (Raiganj is not Kaliganj). Add the true ones to a
+      spelling table with a self-check.
+    - One source may name a thing after the district and the other after the town (Krishnagar DH = Nadia District
+      Hospital). A same-pincode, same-type fallback finds these; label it as its own confidence.
+    - A field can be empty or wrong where another field is right: the title often names what the location does not, and
+      one WBMSC tender had the wrong hospital in its location field (the title and pincode were right).
+    - A match on one generic word is unreliable (Rajaji, Peripheral, Bari). Require the type to agree or 2+ name words.
+    - Before loading, sample 30-40 random new links and read them. Keep the match method in a column.
+    - Before writing a comparison in a report ("much lower than ..."), check it against the numbers.
+  - Pool workers that fail without an error you can see:
+    - An item that needs longer than the 60-minute assignment fails with "time up" and starts again from zero, up to 40
+      times. It holds the site's worker slots and other families on the same site (web.archive.org) get no worker.
+      Check `queue.attempts` and `last_error` for repeated "time up". Keep each item under ~30 minutes.
+    - To split a hashed shard k of N: shards k, k+N and k+2N of 3N (the same hash) hold the same items. `seed_queue`
+      keeps old keys and `replace_queue` removes only pending ones, so let the task complete a retired key at once.
+    - Before you blame the hub, read `hub_settings` (politeness: max_workers_per_target), the open `pool_assignments` per
+      target and `pool_dispatches`.
+  - `pub publish` cannot update an item: it makes a new slug (`-2`). Set the old one `--private` with an "OLD" title, and
+    give trideep the new address.
+- 16 Nov: subagents cannot write .md report files (harness blocks it); ask them for CSVs and the text in their reply, then write the .md here.
+- 16 Nov: a site's expired TLS certificate (WBMSC, Let's Encrypt, 15 Nov) fails scrape-check in CI on every PR; the hub probe fails too and pauses the work. Merging with a red check is blocked by auto mode: ask trideep.
+- 16 Nov: gepnic award dates on old tenders can be the publication date (2017 KMSCL tenders "awarded" Jan 2020): say so before any time comparison.
+- 17 Nov: `pkill -f "<text>"` also kills the shell that runs it when the text is in its own command line: kill by PID.
+- 17 Nov: gepnic tender documents (tech/fin summaries, cancellation letters, AOC PDFs) are in the gepnic family bucket
+  (Sarthak's), not readable from the box: ask Sarthak for named bundles. The hub records hold the bid lists, dates, EMD,
+  bid validity and finance lists, which is enough for most indicators.
+- 17 Nov: gepnic finance lists can rank a higher value as L1 (BOQ quote formats, "abnormally low" rejections): read the
+  finsummary before claiming "the lowest bid lost". Multi-item tenders sum per schedule: exclude them.
+- 17 Nov: a name match across lists needs an identity check before a report (GSTIN/CIN/DIN on public company pages):
+  it made one indicator stronger (a banned proprietor's company won during the ban) and one weaker (two dealers of
+  competing makers).
