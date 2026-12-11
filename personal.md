@@ -360,3 +360,11 @@ Do not:
 - 11 Dec: auto mode denied `gh repo create insightLegion/<name>-data --private`: prepare the data repo locally (git init,
   commit) and give trideep the one command to create and push it.
 - 11 Dec: `scrape-check` runs only the first pool project of the family; check each other one with `--project NAME`.
+- 11 Dec (neva): count duplicate record ids in the pilot output before you call it good. An id made from a row label can
+  repeat (NeVA Haryana writes the mover, "A MINISTER", in the first cell; Rajasthan repeats "1" under each heading): 127
+  records lost their own id. For list rows, the place in the list is the safe id.
+- 11 Dec (neva): Actions job times: `gh run view --json jobs` has no step times; the REST call
+  `repos/<o>/<r>/actions/runs/<id>/jobs` has `steps[].started_at`. After a cancel, the jobs that only waited in the queue
+  show the wait as their duration: count only the jobs with a `runner_name`.
+- 11 Dec (neva): trideep moved the neva code to `/home/trideep/NeVA-e-Vidhan` (the VS Code folder, branch `neva-scraper`)
+  and had `~/work/neva` and `~/work/neva-data` removed. Do not make `~/work/neva` again.
