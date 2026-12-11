@@ -396,3 +396,7 @@ Do not:
   loadRule84abBrandNames?searchText=`, empty text = all 110,608 rows in one call) gives firm, State manufacturing licence
   number, generic name and brand. A licence number in a tender or NSQ text is a stronger indicator than a name (still not
   rule-7 certain). Data: `insightLegion/cdsco.gov.in-scraper` `data/brand-names.jsonl`.
+- 11 Dec (cdsco): with `concurrency: {group: X, cancel-in-progress: false}` GitHub keeps one running and one waiting run;
+  each new push cancels the waiting one ("cancelled" in the list is normal). So each run must do all outstanding work, not
+  only its own push's (cdsco `text.yml` reads every file without text). A `gh run watch` on a waiting run ends with exit 1
+  when a newer push replaces it.
