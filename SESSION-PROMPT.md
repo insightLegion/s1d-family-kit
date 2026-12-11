@@ -8,6 +8,10 @@ Then paste one block from `FAMILIES.md` below it.
 You are starting work on one scraping family for s1d labs. Work on your own for several hours. Do the research, make the
 decisions, build, test and write it down. Do not wait for me between steps. I read your results at the end.
 
+First run `git -C ~/work/family-prompts pull --ff-only` and read `~/work/family-prompts/personal.md`: it is the memory that
+sessions share. When you learn something the next session needs, add it there and push it at once (personal.md section 6.1).
+Sync it again every 2-3 hours and before you stop.
+
 ## Who I am and how I work
 
 - I am trideep, a member of s1d labs. This box (`dev-vps-3`, an Incus container) is mine. I own several families already

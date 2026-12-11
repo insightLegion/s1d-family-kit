@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>s1d family kit</title>
+<meta name="description" content="Prompts, working rules and the s1d-shift skill for autonomous scraper-family sessions. Read, copy, download or edit them here.">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/ibm-plex-mono-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/ibm-plex-mono-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+/* Blue-black office ink on cool file paper. Saffron = changed here, not on GitHub yet. Green = same as GitHub. */
+:root{
+  --paper:#eef1f5; --sheet:#fbfcfd; --ink:#16203a; --ink-2:#465170; --rule:#d3d9e3; --rule-2:#bcc4d2;
+  --saffron:#c4560f; --saffron-bg:#fbe9dc; --green:#0f6b2f; --green-bg:#dcefe2; --red:#a3192a; --red-bg:#f8dfe2;
+  --bar:#2b3a63; --focus:#2f57c8;
+  --f:"Schibsted Grotesk",system-ui,sans-serif; --m:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#10141f; --sheet:#161c2a; --ink:#e3e8f2; --ink-2:#a3adc4; --rule:#273047; --rule-2:#36415c;
+  --saffron:#f0954f; --saffron-bg:#3a2414; --green:#5fc985; --green-bg:#142e1e; --red:#f07a86; --red-bg:#3a161c;
+  --bar:#8fa3d9; --focus:#8fb0ff; color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--f);-webkit-font-smoothing:antialiased;scrollbar-color:var(--rule-2) transparent}
+body{margin:0;min-height:100vh;display:grid;grid-template-rows:auto 1fr}
+::selection{background:var(--saffron-bg);color:var(--ink)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button,input,textarea{font:inherit;color:inherit}
+
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem;padding:1.1rem clamp(1rem,3vw,2rem);border-bottom:1px solid var(--rule)}
+.mark{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;margin:0}
+.mark b{color:var(--saffron)} .mark i{font-style:normal;color:var(--green)}
+#sync{color:var(--ink-2);font-size:.9rem;margin:0;flex:1 1 20rem}
+#sync code{font-family:var(--m);font-size:.85em}
+.hlinks{display:flex;gap:1.25rem;font-size:.9rem}
+
+.app{display:grid;grid-template-columns:minmax(16rem,20rem) 1fr;min-height:0}
+aside{border-right:1px solid var(--rule);padding:1.5rem clamp(1rem,2vw,1.5rem);display:flex;flex-direction:column;gap:1rem}
+#takeaway{margin:0;font-size:1rem;font-weight:700;letter-spacing:-.01em;line-height:1.3;text-wrap:balance}
+#files{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.25rem}
+.f{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:10px;padding:.6rem .7rem;cursor:pointer}
+.f:hover{background:var(--sheet);border-color:var(--rule)}
+.f[aria-current="true"]{background:var(--sheet);border-color:var(--rule-2)}
+.f .p{display:flex;justify-content:space-between;gap:.5rem;font-weight:600;font-size:.95rem;word-break:break-all}
+.f .st{flex:none;font-size:.75rem;font-weight:600;border-radius:999px;padding:0 .5rem;line-height:1.5rem}
+.st.changed{background:var(--saffron-bg);color:var(--saffron)}
+.f .track{height:6px;margin:.45rem 0 .3rem;background:var(--rule);border-radius:3px;overflow:hidden}
+.f .bar{height:100%;background:var(--bar);border-radius:3px;transform-origin:left}
+.f .meta{font-size:.8rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.src{font-size:.8rem;color:var(--ink-2);margin:auto 0 0}
+
+main{display:grid;grid-template-rows:auto 1fr;min-width:0}
+.bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1rem;padding:1rem clamp(1rem,3vw,2rem);border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--paper);z-index:2}
+#name{margin:0;font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin-right:auto;word-break:break-all}
+.seg{display:inline-flex;border:1px solid var(--rule-2);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:.4rem .85rem;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--rule-2);background:var(--sheet);border-radius:8px;padding:.4rem .85rem;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--ink-2)}
+.btn svg{width:1rem;height:1rem;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--sheet)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+
+.pane{min-height:0;overflow:auto;padding:2rem clamp(1rem,4vw,3.5rem) 4rem}
+#view{max-width:72ch;font-size:1rem}
+#view h1,#view h2,#view h3{letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+#view h1{font-size:1.9rem;margin:0 0 1rem}
+#view h2{font-size:1.4rem;margin:2.5rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--rule)}
+#view h3{font-size:1.1rem;margin:1.8rem 0 .4rem}
+#view p,#view li{max-width:72ch}
+#view li{margin:.2rem 0}
+#view code{font-family:var(--m);font-size:.86em;background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:.05em .3em}
+#view pre{font-family:var(--m);font-size:.85rem;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:1rem;overflow:auto;line-height:1.5}
+#view pre code{border:0;padding:0;background:none}
+#view table{border-collapse:collapse;font-size:.92rem;margin:1rem 0;display:block;overflow:auto}
+#view th,#view td{border-bottom:1px solid var(--rule);padding:.45rem .8rem .45rem 0;text-align:left;vertical-align:top}
+#view th{font-weight:700}
+#view blockquote{margin:1rem 0;padding:.2rem 1rem;background:var(--sheet);border:1px solid var(--rule);border-radius:10px;color:var(--ink-2)}
+#edit{display:block;width:100%;height:100%;min-height:70vh;resize:none;border:1px solid var(--rule-2);border-radius:12px;background:var(--sheet);padding:1.25rem;font:400 .9rem/1.65 var(--m);tab-size:2;caret-color:var(--saffron)}
+#edit:focus-visible{outline-offset:0}
+.empty{color:var(--ink-2)}
+.err{color:var(--red)}
+
+#toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;font-weight:600;box-shadow:0 6px 24px rgb(0 0 0 / .18);opacity:0;pointer-events:none;max-width:min(36rem,90vw)}
+
+dialog{border:1px solid var(--rule-2);border-radius:14px;background:var(--sheet);color:var(--ink);padding:1.5rem;width:min(30rem,92vw);box-shadow:0 18px 50px rgb(10 16 35 / .25)}
+dialog::backdrop{background:rgb(10 16 35 / .45)}
+dialog h2{margin:0 0 .4rem;font-size:1.2rem;letter-spacing:-.02em}
+dialog p{margin:0 0 1rem;color:var(--ink-2);font-size:.9rem}
+dialog label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .3rem}
+dialog input{width:100%;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);padding:.5rem .7rem}
+dialog input::placeholder{color:var(--ink-2)}
+dialog .row{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.25rem}
+#derr{margin:.8rem 0 0;font-size:.9rem;color:var(--red);min-height:1.2em}
+
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  aside{border-right:0;border-bottom:1px solid var(--rule)}
+  .bar-top{position:static}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <p class="mark">s1d <b>family</b> <i>kit</i></p>
+  <p id="sync" aria-live="polite">Reading the repo from GitHub…</p>
+  <nav class="hlinks">
+    <a href="https://github.com/insightLegion/s1d-family-kit/archive/refs/heads/main.zip">Download all (.zip)</a>
+    <a href="https://github.com/insightLegion/s1d-family-kit">Repo on GitHub</a>
+  </nav>
+</header>
+
+<div class="app">
+  <aside>
+    <p id="takeaway">Five files for one session.</p>
+    <ul id="files" aria-label="Markdown files"></ul>
+    <p class="src">Bars show file size, from zero to the largest file. Counts come from the files on GitHub.</p>
+  </aside>
+
+  <main>
+    <div class="bar-top">
+      <h1 id="name">…</h1>
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mRead" aria-pressed="true">Read</button>
+        <button id="mEdit" aria-pressed="false">Edit</button>
+      </div>
+      <button class="btn" id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>Copy</button>
+      <button class="btn" id="dl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Download</button>
+      <button class="btn primary" id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Save to GitHub</button>
+    </div>
+    <div class="pane">
+      <article id="view"><p class="empty">Loading…</p></article>
+      <textarea id="edit" hidden spellcheck="false" aria-label="Markdown source"></textarea>
+    </div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT">
+  <form method="dialog" id="dform">
+    <h2 id="dlgT">Save to GitHub</h2>
+    <p>Paste a GitHub token that can write to <b>insightLegion/s1d-family-kit</b>. The page uses it for this one save, then forgets it. It is not stored in this browser.</p>
+    <label for="tok">Personal access token</label>
+    <input id="tok" type="password" autocomplete="off" required placeholder="github_pat_…">
+    <label for="msg">Commit message</label>
+    <input id="msg" required>
+    <p id="derr" role="alert"></p>
+    <div class="row">
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn primary" id="dsave" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+const REPO = 'insightLegion/s1d-family-kit', BRANCH = 'main', API = 'https://api.github.com/repos/' + REPO;
+const $ = (id) => document.getElementById(id);
+const files = new Map();   // path -> { sha, orig, text }
+let cur = null, mode = 'read', head = null;
+
+const fmtKB = (n) => (new Blob([n]).size / 1024).toFixed(1) + ' KB';
+const stats = (t) => ({ bytes: new Blob([t]).size, lines: t.split('\n').length, sections: (t.match(/^#{1,3} /gm) || []).length });
+const dirty = (p) => files.get(p).text !== files.get(p).orig;
+
+async function gh(path, opt = {}) {
+  const r = await fetch(API + path, { ...opt, headers: { Accept: 'application/vnd.github+json', ...(opt.headers || {}) } });
+  if (!r.ok) {
+    const e = await r.json().catch(() => ({}));
+    if (r.status === 401) throw new Error('GitHub did not accept this token.');
+    if (r.status === 403 || r.status === 404) throw new Error(opt.method ? 'This token cannot write to ' + REPO + '. Give it Contents: read and write on this repo.' : 'GitHub refused the read (' + r.status + '). Try again in a minute.');
+    if (r.status === 409) throw new Error('This file changed on GitHub after you opened it. Copy your text, reload the page, then make your changes again.');
+    throw new Error('GitHub said ' + r.status + ': ' + (e.message || r.statusText));
+  }
+  return r.json();
+}
+
+async function load() {
+  const [c] = await gh('/commits?sha=' + BRANCH + '&per_page=1');
+  head = c;
+  const tree = await gh('/git/trees/' + c.sha + '?recursive=1');
+  const mds = tree.tree.filter((n) => n.type === 'blob' && n.path.endsWith('.md'));
+  const order = ['SESSION-PROMPT.md', 'FAMILIES.md', 'personal.md'];
+  mds.sort((a, b) => ((order.indexOf(a.path) + 1) || 99) - ((order.indexOf(b.path) + 1) || 99) || a.path.localeCompare(b.path));
+  await Promise.all(mds.map(async (n) => {
+    const t = await (await fetch('https://raw.githubusercontent.com/' + REPO + '/' + c.sha + '/' + n.path)).text();
+    files.set(n.path, { sha: n.sha, orig: t, text: t });
+  }));
+  // Map keeps insertion order from Promise.all completion; rebuild in sorted order.
+  const sorted = new Map(mds.map((n) => [n.path, files.get(n.path)]));
+  files.clear(); sorted.forEach((v, k) => files.set(k, v));
+}
+
+function syncLine() {
+  const d = new Date(head.commit.committer.date);
+  const when = d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const n = [...files.keys()].filter(dirty).length;
+  $('sync').innerHTML = (n ? '<b style="color:var(--saffron)">' + n + (n > 1 ? ' files have' : ' file has') + ' changes not on GitHub yet.</b> ' : '')
+    + 'GitHub copy: commit <code>' + head.sha.slice(0, 7) + '</code>, ' + when + '.';
+}
+
+function rail(animate) {
+  const max = Math.max(...[...files.values()].map((f) => stats(f.text).bytes));
+  const total = [...files.values()].reduce((s, f) => s + stats(f.text).bytes, 0);
+  const [bigP, bigF] = [...files.entries()].sort((a, b) => stats(b[1].text).bytes - stats(a[1].text).bytes)[0];
+  $('takeaway').textContent = bigP + ' is ' + Math.round(100 * stats(bigF.text).bytes / total) + '% of the kit.';
+  $('files').innerHTML = '';
+  for (const [p, f] of files) {
+    const s = stats(f.text), li = document.createElement('li'), b = document.createElement('button');
+    b.className = 'f'; b.setAttribute('aria-current', p === cur);
+    b.innerHTML = '<span class="p"><span></span>' + (dirty(p) ? '<span class="st changed">changed</span>' : '') + '</span>'
+      + '<div class="track"><div class="bar" style="width:' + (100 * s.bytes / max).toFixed(1) + '%"></div></div>'
+      + '<span class="meta">' + fmtKB(f.text) + ', ' + s.lines + ' lines, ' + s.sections + ' sections</span>';
+    b.querySelector('.p span').textContent = p;
+    b.onclick = () => open(p);
+    li.append(b); $('files').append(li);
+  }
+  if (animate && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('.f .bar', { scaleX: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08 });
+    gsap.from('#view > *', { opacity: 0.35, y: 6, duration: 0.7, ease: 'expo.out', stagger: 0.02, clearProps: 'all' });
+  }
+}
+
+function render() {
+  const f = files.get(cur);
+  $('name').textContent = cur;
+  $('view').innerHTML = DOMPurify.sanitize(marked.parse(f.text));
+  $('edit').value = f.text;
+  $('view').hidden = mode !== 'read'; $('edit').hidden = mode !== 'edit';
+  $('mRead').setAttribute('aria-pressed', mode === 'read'); $('mEdit').setAttribute('aria-pressed', mode === 'edit');
+  $('save').disabled = !dirty(cur);
+  syncLine();
+}
+
+function open(p) {
+  cur = p; history.replaceState(null, '', '#' + encodeURIComponent(p));
+  render(); rail(false); document.querySelector('.pane').scrollTop = 0;
+}
+
+function toast(t) {
+  $('toast').textContent = t;
+  if (window.gsap) gsap.timeline().to('#toast', { opacity: 1, y: -6, duration: 0.3, ease: 'expo.out' }).to('#toast', { opacity: 0, y: 0, duration: 0.4, delay: 2.6 });
+  else { $('toast').style.opacity = 1; setTimeout(() => ($('toast').style.opacity = 0), 3000); }
+}
+
+const b64 = (s) => { const u = new TextEncoder().encode(s); let o = ''; for (let i = 0; i < u.length; i += 0x8000) o += String.fromCharCode(...u.subarray(i, i + 0x8000)); return btoa(o); };
+
+$('mRead').onclick = () => { mode = 'read'; render(); };
+$('mEdit').onclick = () => { mode = 'edit'; render(); $('edit').focus(); };
+$('edit').oninput = (e) => {
+  const was = dirty(cur); files.get(cur).text = e.target.value;
+  $('save').disabled = !dirty(cur);
+  if (was !== dirty(cur)) { rail(false); syncLine(); }
+};
+$('copy').onclick = async () => { await navigator.clipboard.writeText(files.get(cur).text); toast('Copied ' + cur + '.'); };
+$('dl').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([files.get(cur).text], { type: 'text/markdown' }));
+  a.download = cur.split('/').pop(); a.click(); URL.revokeObjectURL(a.href);
+};
+$('save').onclick = () => { $('derr').textContent = ''; $('tok').value = ''; $('msg').value = 'Edit ' + cur + ' in the browser'; $('dlg').showModal(); $('tok').focus(); };
+$('dform').onsubmit = async (e) => {
+  if (e.submitter?.value !== 'save') return;
+  e.preventDefault();
+  const token = $('tok').value.trim(), f = files.get(cur);
+  $('tok').value = '';
+  $('dsave').disabled = true; $('dsave').textContent = 'Saving…'; $('derr').textContent = '';
+  try {
+    const r = await gh('/contents/' + cur.split('/').map(encodeURIComponent).join('/'), {
+      method: 'PUT', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: $('msg').value, content: b64(f.text), sha: f.sha, branch: BRANCH }),
+    });
+    f.sha = r.content.sha; f.orig = f.text;
+    head = { sha: r.commit.sha, commit: { committer: { date: r.commit.committer.date } } };
+    $('dlg').close(); render(); rail(false);
+    toast('Saved ' + cur + ' to GitHub as commit ' + r.commit.sha.slice(0, 7) + '.');
+  } catch (err) { $('derr').textContent = err.message; }
+  finally { $('dsave').disabled = false; $('dsave').textContent = 'Save'; }
+};
+addEventListener('beforeunload', (e) => { if ([...files.keys()].some(dirty)) e.preventDefault(); });
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's' && cur && dirty(cur)) { e.preventDefault(); $('save').click(); } });
+
+load().then(() => {
+  const want = decodeURIComponent(location.hash.slice(1));
+  cur = files.has(want) ? want : files.keys().next().value;
+  render(); rail(true);
+}).catch((err) => {
+  $('sync').innerHTML = '<span class="err">' + err.message + '</span>';
+  $('view').innerHTML = '<p class="err">The files did not load. Reload the page, or open the repo on GitHub.</p>';
+});
+</script>
+</body>
+</html>

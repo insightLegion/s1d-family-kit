@@ -10,6 +10,7 @@ the packaged form of the prompt in `~/work/family-prompts/`. Follow it; it point
 
 ## Load first (in this order)
 
+0. `git -C ~/work/family-prompts pull --ff-only` (personal.md is the shared memory; trideep edits it in the browser too).
 1. `~/work/family-prompts/personal.md` (the canonical copy of trideep's working rules; order of authority, scope, limits).
 2. `~/work/family-prompts/SESSION-PROMPT.md` (the generic shift prompt: who trideep is, the lab, the rules, the method).
 3. `~/work/family-prompts/FAMILIES.md` (one block per family: sources, goal, what is already in the lab, what to watch).
@@ -31,9 +32,11 @@ not started.
 5. **Pilot** (only a family trideep owns, after the check passes): small seed, low speed (`max_workers` 2, `delay_ms` >= 2000),
    watch the first run on scrape.s1d.me, widen the seed. Stop and tell trideep on a gate or a sustained 403/429.
 6. **Write it down** in the README in ASD-STE100 STE: what, "already in the lab", projects, tasks, how to check, decisions, not done.
-7. **Commit small and push.** No `Co-Authored-By` and no "Generated with" line (personal.md section 2). Never force-push `main`.
+7. **Sync personal.md** when you learn something the next session needs, every 2-3 hours, and before you stop: add it, then
+   pull, commit and push (personal.md section 6.1). The repo is public: no secrets or personal data.
+8. **Commit small and push.** No `Co-Authored-By` and no "Generated with" line (personal.md section 2). Never force-push `main`.
    A family trideep does not own: fork and PR, do not merge.
-8. **Report at the end**: records and pages with hub counts, open problems, what needs trideep's decision, what was not checked.
+9. **Report at the end**: records and pages with hub counts, open problems, what needs trideep's decision, what was not checked.
 
 ## The hard limits (from personal.md; a session does not turn these off)
 

@@ -1,10 +1,11 @@
-# personal.md: trideep's working rules for Claude sessions (not in git)
+# personal.md: trideep's working rules for Claude sessions
 
-Read this file at the start of every session, before the repo's CLAUDE.md. It is kept out of git (`.git/info/exclude`).
-To use it in another repo: copy it to that repo's root and add `personal.md` to that repo's `.git/info/exclude`.
+Read this file at the start of every session, before the repo's CLAUDE.md.
 
-**Canonical copy:** `~/work/family-prompts/personal.md`, refreshed 11 Dec 2026. It is the consolidation of the per-repo copies,
-with the newest rules first. When a repo's copy and this one differ, this one wins. The `s1d-shift` skill loads it.
+**Canonical copy:** `~/work/family-prompts/personal.md`. That folder is a clone of the public repo `insightLegion/s1d-family-kit`,
+and this file is the memory that all sessions share (section 6.1). Other repos keep `personal.md` as a symlink to it, listed in
+their `.git/info/exclude`. trideep also edits it in the browser at https://insightlegion.github.io/s1d-family-kit/.
+When an older copy and this one differ, this one wins. The `s1d-shift` skill loads it.
 
 **On scope (trideep asked on 11 Dec to drop the privacy limits; kept on purpose):** the public-records scope and the
 third-party security boundary below are not a strictness setting that a session turns off. They are Sarthak's rules and team
@@ -135,6 +136,20 @@ to CERT-In instead of a leak. So they stay. What a session *can* do with a sensi
    failures: `select project, kind, left(reason, 80), count(*) from failures where project in (…) and last_seen > now() - interval '1 day' group by 1, 2, 3`.
 4. Box disk (`sudo du -xsh /`) and bucket (`mybucket du`).
 For a long autonomous session, schedule these checks (a background loop or a scheduled wakeup) instead of polling by hand.
+
+### 6.1 Memory between sessions: sync personal.md with the repo (trideep, 11 Dec 2026)
+
+personal.md is the memory that carries over from one session to the next. The repo `insightLegion/s1d-family-kit` holds it, and
+`~/work/family-prompts` is the clone. trideep can change it in the browser at any time, so sync often.
+
+1. At session start: `git -C ~/work/family-prompts pull --ff-only`, then read personal.md.
+2. When you learn something the next session needs (a rule, a decision of trideep or Sarthak, a lesson, a changed limit):
+   add it to the right section with its date, then commit and push at once:
+   `cd ~/work/family-prompts && git pull --rebase && git commit -am "personal.md: <what changed>" && git push`.
+3. With the routine checks (every 2-3 hours) and before the session ends: pull, then push anything not pushed.
+4. A conflict: keep both texts, merge them by hand, newest rule first. Never force-push.
+5. The repo is public: no secrets, tokens, passwords, access codes, or personal data of any individual in these files.
+6. In a repo that has a plain `personal.md` copy, replace it with a symlink: `ln -sf ~/work/family-prompts/personal.md personal.md`.
 
 ## 7. Reports and publishing
 
