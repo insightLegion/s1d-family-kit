@@ -304,3 +304,12 @@ Do not:
 - 17 Nov: a name match across lists needs an identity check before a report (GSTIN/CIN/DIN on public company pages):
   it made one indicator stronger (a banned proprietor's company won during the ban) and one weaker (two dealers of
   competing makers).
+- 11 Dec (trideep): a family that is not on scrape.s1d.me yet gets **scrapers only**: no hub pilot, no hub records. Test and
+  pilot records go to GitHub instead (keep a repo under ~1 GB; no PDFs there). Use a **private** repo when the site's terms
+  forbid reproduction (NeVA: `insightLegion/neva-data`; code in the public `insightLegion/NeVA-e-Vidhan`).
+- 11 Dec: read the site's copyright policy before scraped text goes to any public repo. NIC portals often say "may not be
+  reproduced ... without due permission" (neva.gov.in/Home/Policies). Small test fixtures in family repos are lab practice.
+- 11 Dec: a workflow that commits data to a branch of a code repo triggers `on: push` checks: use `branches-ignore`, or a
+  separate data repo whose own workflow checks out the public code repo (no token needed).
+- 11 Dec: NeVA (`<house>.neva.gov.in`, ASP.NET) keeps house and language in a session cookie: load the home page first, or
+  the JSON calls answer empty. `<select>` lists are not always newest-first (Himachal has assembly ids 1957, 1952).
