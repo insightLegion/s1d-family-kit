@@ -381,3 +381,14 @@ Do not:
 - 11 Dec (neva): `scrape-check` gives the task `SCRAPE_MAX_HOURS = max(--timeout, 600)/3600` (default 600 s). A task that
   stops new claims some minutes before its time then fails "claims the queue items: 2 of 3". Give `--timeout` of at least
   items x item time + the margin (neva: `--items 3 --timeout 1500` for 4-5 minute items). It is a limit of the check only.
+- 11 Dec (cdsco): big public lists can come in one GET. cdscomdonline.gov.in `viewListOfApprovedDevices` gives a whole
+  device licence list (23-113 MB, 3-10 s, 187,468 rows in 4 calls); drugs@CDSCO `loadDrugApprovals?year=` gives a whole
+  year. Look for such a call before paging. For a public repo, split big lists into files under 50 MB (GitHub warns at 50,
+  refuses at 100): by year of issue.
+- 11 Dec (cdsco): removing contact details for a public copy (rule 3): a bare "10+ digits" regex also eats plot ranges
+  ("Plot No. 138-139-140-141-142"). What worked on 203k rows: a number after a phone label (Contact Number, Telephone No.,
+  FAX, Tel, Phone number), plus bare numbers of 10+ digits in at most 3 groups. Count what is left before you publish.
+- 11 Dec: `git push -q 2>&1 | tail -2 && break` always breaks (tail's status): a push that lost a race looked done. Use
+  `if git pull -q --rebase && git push -q; then break; fi` in retry loops; Actions and a box job pushing to one branch race.
+- 11 Dec: auto mode denied installing a user crontab on the box (`crontab -`). Write the line in the README and the report,
+  and let trideep add it.
