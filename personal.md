@@ -401,3 +401,14 @@ Do not:
   each new push cancels the waiting one ("cancelled" in the list is normal). So each run must do all outstanding work, not
   only its own push's (cdsco `text.yml` reads every file without text). A `gh run watch` on a waiting run ends with exit 1
   when a newer push replaces it.
+- 11 Dec (neva): Indian PDF text from pdftotext is often wrong, so check it before you trust it. Seen on NeVA: (1) fonts
+  without a Unicode map give no body text, only the running header (HP debates, DVOT-Yogesh): count letters per page (<200 =
+  OCR), not only the script; (2) old fonts give Latin letters (Kruti Dev) or Latin-1 letters (Tamil 'ªõOf´'); (3) broken
+  maps give U+FFFD and doubled vowel signs ('பே�ரவைைத்': remove them); (4) drawing order: vowel signs before their consonant
+  ('িবচািৰ', Assam debates, Tamil budget): a vowel sign at a word start never occurs in Unicode text: OCR those PDFs.
+  Code: `pdf_text.py` in insightLegion/NeVA-e-Vidhan.
+- 11 Dec (Claude Code tool input): a `\uXXXX` escape of a non-ASCII character in a tool call becomes the character before
+  the command runs (ASCII escapes stay). To write an escape into a file, build the backslash (`chr(92) + "u0900"`).
+- 11 Dec (neva): a GitHub release has no limit on its total size (2 GiB a file), and the workflow's GITHUB_TOKEN can write
+  it: a store for PDFs that needs no key in GitHub. All NeVA house sites are one IP (45.127.75.72); the PDFs are on
+  cms.neva.gov.in (45.127.75.73): count parallel jobs per IP, not per host name.
