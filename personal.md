@@ -313,3 +313,17 @@ Do not:
   separate data repo whose own workflow checks out the public code repo (no token needed).
 - 11 Dec: NeVA (`<house>.neva.gov.in`, ASP.NET) keeps house and language in a session cookie: load the home page first, or
   the JSON calls answer empty. `<select>` lists are not always newest-first (Himachal has assembly ids 1957, 1952).
+- 11 Dec (cci): GitHub mode needs no new framework: `LocalHub(project, items=[...], out=file)` runs the same pool loop, and a
+  small merge writes `data/<project>/<year>.jsonl` plus a `months-done.txt` for the next run. A push made with the
+  workflow's own `GITHUB_TOKEN` starts no other workflow; `paths-ignore: data/**` on the check covers pushes from the box.
+- 11 Dec (cci): `scrape-check`'s stand-in hub has no `known-records` route: `hub.known()` makes the check FAIL. It runs the
+  first N queue items in seed order, and items that store no record FAIL it ("no records stored"): when the newest months
+  can be empty (site lag), use more items (`--items 6`).
+- 11 Dec (cci): Laravel DataTables list calls (common on NIC sites): POST with the page's `_token`, its cookie and the full
+  `columns[i][...]` list (else 500). `X-RateLimit-Limit` shows the throttle (cci.gov.in 60/min, shared with all visitors:
+  429 "Too Many Attempts"). Paging is not stable (rows repeat or go missing): one call per date window, `length` 1000.
+- 11 Dec (cci): in orders on a person's information, "In Re:" is followed by the informant's name and home address. A
+  derived "subject" field must drop text with a PIN code, "S/o" or "R/o" (lab rule 3: no home addresses).
+- 11 Dec (cci): a clone of family-template has `origin` = the template and tracks `__pycache__/crawl.cpython-312.pyc`:
+  rename the remote and `git rm --cached` the folder. The hub's repo starts from a new single commit: push local work
+  with `git rebase --onto origin/main <template commit> main`.
