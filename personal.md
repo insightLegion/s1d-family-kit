@@ -424,3 +424,8 @@ Do not:
   repo name in the code (`GH_REPO`, `GITHUB_REPOSITORY` fallbacks).
 - 12 Dec (cdsco): a box fetch job without a 5xx limit kept calling cdsco.gov.in through 34 min of HTTP 503 and marked
   676 documents as done. Stop after a few 5xx in a row, and do not count 5xx errors as done.
+- 12 Dec (cci): moving a family's code from a personal repo to the new `s1d-labs/<family>`: the hub's "Initial commit" has
+  the template's tree, so build the history on it with `git read-tree -u --reset <old commit>` + `git commit` per group
+  (dates kept with GIT_AUTHOR_DATE / GIT_COMMITTER_DATE). The push is then a fast-forward, no force-push.
+- 12 Dec (cci): the GitHub API limit (5,000 an hour) is per user and all sessions share it; on 12 Dec it was at 0. Plain
+  git over HTTPS (clone, fetch, push) does not count against it: use git when the API is out.
