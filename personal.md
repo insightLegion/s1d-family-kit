@@ -429,3 +429,6 @@ Do not:
   (dates kept with GIT_AUTHOR_DATE / GIT_COMMITTER_DATE). The push is then a fast-forward, no force-push.
 - 12 Dec (cci): the GitHub API limit (5,000 an hour) is per user and all sessions share it; on 12 Dec it was at 0. Plain
   git over HTTPS (clone, fetch, push) does not count against it: use git when the API is out.
+- 12 Dec (parliament): `doc-ocr-parliament` texts (`text/<hash>__ls18-s4-U957-10.02.2025.txt.gz`) are in Sarthak's family
+  bucket (families doc-ocr, parliament): the box key cannot read them. The source PDFs (`parliament-docs` `url`) answer the
+  box directly; page 1 pdftotext gives the question (member line to "ANSWER", case-insensitive: "BE PLEASED TO / STATE:").
