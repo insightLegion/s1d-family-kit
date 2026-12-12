@@ -432,3 +432,8 @@ Do not:
 - 12 Dec (parliament): `doc-ocr-parliament` texts (`text/<hash>__ls18-s4-U957-10.02.2025.txt.gz`) are in Sarthak's family
   bucket (families doc-ocr, parliament): the box key cannot read them. The source PDFs (`parliament-docs` `url`) answer the
   box directly; page 1 pdftotext gives the question (member line to "ANSWER", case-insensitive: "BE PLEASED TO / STATE:").
+- 12 Dec (OpenSansad): `myneta-sansad` LS rows are one per member and term, names with no honorific; RS rows are
+  "Surname, Shri First" with `start`/`end`/`sitting` and no term (some `end` values are stale: a member who moved to the LS
+  keeps an open RS row). Match RS question names against members sitting on the question date. Name rules that took the
+  unmatched rate to 0: strip honorifics and "(...)", strip -bhai/-ben/-kumar, joined words in any order, initials (with
+  one shared word that is not a common surname like Singh), fuzzy 0.85; read every non-exact match.
