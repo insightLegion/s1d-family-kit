@@ -416,3 +416,11 @@ Do not:
   bot's push fail ("cannot lock ref"), and the next steps are skipped. In each commit step, push in a loop
   (`for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && exit 0; sleep 10; done; exit 1`), and let every commit
   step push, so a commit that an earlier step could not push goes up too (cci-data `crawl.yml`, cci-pdfs `mirror.yml`).
+- 12 Dec (cdsco): `echo "\copy ..."` in a `sh` (dash) script prints nothing: dash's `echo` reads `\c` as "stop output",
+  so psql got no `\copy` line and loaded 0 rows with no error. Use `printf '%s\n' "..."` for psql meta-commands.
+- 12 Dec (cdsco): to move a family built in a personal repo into `s1d-labs/<family>` (made from the template, 1 commit):
+  `git remote add family …; git merge --allow-unrelated-histories -X ours family/main`, remove the template's leftovers,
+  then push (no force). Copy the GitHub Releases too (`gh release upload` from the box cache), and change any default
+  repo name in the code (`GH_REPO`, `GITHUB_REPOSITORY` fallbacks).
+- 12 Dec (cdsco): a box fetch job without a 5xx limit kept calling cdsco.gov.in through 34 min of HTTP 503 and marked
+  676 documents as done. Stop after a few 5xx in a row, and do not count 5xx errors as done.
