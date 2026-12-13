@@ -478,3 +478,14 @@ Do not:
 - Agents that extract facts from orders: give each one its own output file; shared helper files in one scratch folder get overwritten.
 - Fixed-layout HTML tables: no `white-space:nowrap` on the first column, or long text runs into the next column.
 - Reddit (2026-12-13): reddit.com JSON gives 403 to the box; PullPush has a Cloudflare check; Arctic Shift search times out (422) but its id calls work (`/api/comments/search?link_id=`). Apify actor red_crawler/reddit-search is free (compute only): 48 searches of 250 posts cost USD 0.065.
+- 13 Dec (collegedoor): a pool job of another member that runs old code can crash on a new kind and keep sending heartbeats:
+  its claims stay held for hours. Do not touch it (rule 5); run the items once on the box with `crawl.py --local` if needed.
+- 13 Dec (collegedoor): NAAC SSR and AQAR reports are on the colleges' own websites (assessmentonline.naac.gov.in times out).
+  The text has fixed metric wording (SSR "5.2.1.1 Number of outgoing students placed year - wise", AQAR "5.2.1 - Number of
+  outgoing students who got placement during the year"). AQARs also hold staff names and phones: keep the counts only.
+- 13 Dec (collegedoor): a regex for a count after a heading must refuse "5" from the next heading "5.2.1.1": use `(\d+)(?![\d.])`.
+- 13 Dec (collegedoor): `python -I script.py` also drops the script's own folder from sys.path (no `import parse`). To run a
+  repo script with an untrusted cwd, use `python -E -s /abs/path/script.py`: the cwd is not on the path for a script run.
+- 13 Dec (collegedoor): college websites from AISHE: many are dead or a server default page, some sit behind a Cloudflare
+  check (a gate, rule 2). Record the reason per site; do not retry.
+- 13 Dec (collegedoor): Avanti Fellows (github, CC BY 4.0) has a counselling-name to AISHE-code crosswalk and state cutoffs.
