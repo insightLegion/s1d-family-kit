@@ -455,3 +455,7 @@ Do not:
   pointers to hub records only (trideep, 13 Dec: no duplicates of data other members have).
 - 13 Dec: an Opus review that shows the first coder's label anchors: it fixed urban over-calls but changed purpose on
   only 4% (blind Opus disagreed on 25%). For a fair check, label blind. Repo renamed indic-legislative-research.
+- 13 Dec: trideep approved: old ws_trideep os_* tables dropped; Claude tmp scratch dirs idle >24 h deleted;
+  transcripts >7 days deleted, cleanupPeriodDays 7; plugins superpowers, playwright (duplicate of the user MCP) and
+  skill-creator (duplicate) disabled (backup ~/.claude/backups/settings.json.2026-12-13). NeVA e-Vidhan session
+  (MLA questions) got a handover; MLA rows go into ws_trideep.legislative with house 'VS-<state>'.
