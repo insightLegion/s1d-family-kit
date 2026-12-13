@@ -495,3 +495,6 @@ Do not:
   a phone screen. Check `scrollWidth > innerWidth` at 390 px for each page.
 - 13 Dec (collegedoor): automatic name matches of JoSAA institutes to AISHE gave 3 wrong pairs of 135 (IIT BHU, IIT ISM,
   NIELIT). Keep a hand-checked name map for the national institutes and skip the ambiguous ones.
+- 13 Dec (collegedoor): UGC and fee lists put the town in the address, AISHE puts it in the name. A second match try with the
+  address town added to the name (skip parts with road/near/campus) took UGC matches from 4,486 to 7,317; 19 of 20 sampled were right.
+- 13 Dec (collegedoor): a test that needs a site-only package (rapidfuzz) fails in the family CI: `pytest.importorskip` it.
