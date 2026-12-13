@@ -477,3 +477,4 @@ Do not:
 - GePNIC org codes (MKTHO, CILHQ) are not in `tender_facts` / `org_index`; map them to a portal through `bid_projects` (pid).
 - Agents that extract facts from orders: give each one its own output file; shared helper files in one scratch folder get overwritten.
 - Fixed-layout HTML tables: no `white-space:nowrap` on the first column, or long text runs into the next column.
+- Reddit (2026-12-13): reddit.com JSON gives 403 to the box; PullPush has a Cloudflare check; Arctic Shift search times out (422) but its id calls work (`/api/comments/search?link_id=`). Apify actor red_crawler/reddit-search is free (compute only): 48 searches of 250 posts cost USD 0.065.
