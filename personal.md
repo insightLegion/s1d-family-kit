@@ -446,3 +446,7 @@ Do not:
 - 12 Dec: with no Anthropic API key, Haiku labels come from Claude Code subagents (`model: haiku`): about 100 questions
   per agent, ~130k agent tokens each. Fine for a teacher sample (ParlaCAP method), not for 160k questions.
 - 12 Dec: auto mode blocks `git -c core.hooksPath=/dev/null commit` ("undermining oversight"). Commit normally.
+- 13 Dec: the box kills a process at 12 GB with no message (exit 137, empty log). Long jobs must save checkpoints and
+  must not run beside another big job. `/usr/bin/time` is not installed.
+- 13 Dec: a student classifier (argmax) under-counts a rare class (urban: recall 0.77, rate 6.5% vs teacher 8.2%).
+  For counts, calibrate per stratum to the teacher rate, and check out of fold (OpenSansad `student.calibrate`).
