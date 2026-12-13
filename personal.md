@@ -463,6 +463,12 @@ Do not:
   after psql exits. A loop over all `ws_*` databases hit "too many connections for role" at the 9th. Scan at most 2 databases,
   then wait until `pg_stat_activity` shows them closed.
 
+- 13 Dec (collegedoor): the hub matches the repo name with case: a family repo created as `s1d-labs/CollegeDoor` got 403
+  "only s1d-labs/collegedoor ... may do this" on setup. `gh repo rename collegedoor -R s1d-labs/CollegeDoor --yes` fixed it
+  (scrape-check prints an INFO line about the name; read it).
+- 13 Dec (collegedoor): AISHE (pdf.aishe.nic.in) API values are AES-encoded in the browser with a fixed passphrase from the
+  public JS (no login): `crawl.py` `aishe_enc` in s1d-labs/collegedoor. nirfindia.org answers 403 to short User-Agents (also
+  to the hub's probe): send a full Chrome UA, no probe. nmc.org.in answers GitHub runners.
 ## cci, 13 Dec 2026: tender data for an investigation
 - `eprocure.bid_index`: `awarded_value` is mostly null; use `flags & 2` for an award and `left(tender_id,4)` for the year.
 - GePNIC org codes (MKTHO, CILHQ) are not in `tender_facts` / `org_index`; map them to a portal through `bid_projects` (pid).
