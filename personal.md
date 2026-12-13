@@ -459,3 +459,9 @@ Do not:
   transcripts >7 days deleted, cleanupPeriodDays 7; plugins superpowers, playwright (duplicate of the user MCP) and
   skill-creator (duplicate) disabled (backup ~/.claude/backups/settings.json.2026-12-13). NeVA e-Vidhan session
   (MLA questions) got a handover; MLA rows go into ws_trideep.legislative with house 'VS-<state>'.
+
+## cci, 13 Dec 2026: tender data for an investigation
+- `eprocure.bid_index`: `awarded_value` is mostly null; use `flags & 2` for an award and `left(tender_id,4)` for the year.
+- GePNIC org codes (MKTHO, CILHQ) are not in `tender_facts` / `org_index`; map them to a portal through `bid_projects` (pid).
+- Agents that extract facts from orders: give each one its own output file; shared helper files in one scratch folder get overwritten.
+- Fixed-layout HTML tables: no `white-space:nowrap` on the first column, or long text runs into the next column.
