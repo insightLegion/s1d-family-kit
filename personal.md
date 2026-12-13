@@ -498,3 +498,13 @@ Do not:
 - 13 Dec (collegedoor): UGC and fee lists put the town in the address, AISHE puts it in the name. A second match try with the
   address town added to the name (skip parts with road/near/campus) took UGC matches from 4,486 to 7,317; 19 of 20 sampled were right.
 - 13 Dec (collegedoor): a test that needs a site-only package (rapidfuzz) fails in the family CI: `pytest.importorskip` it.
+- 13 Dec (collegedoor): a fuzzy name score (token sort >= 90) passes "Sai School of Pharmacy" = "School of Pharmacy" and
+  "Hari Institute" = "Dharam Institute". Check that the first proper word of each name is in the other. Checking every word
+  instead dropped 27 right joins for 3 wrong ones. Let initials, close spellings, "X's" society prefixes and number prefixes pass.
+- 13 Dec (collegedoor): when filtering fuzzy candidates, test only the winner. Filtering before the "one clear winner" test
+  hides the doubt between close candidates and picks a wrong one.
+- 13 Dec (collegedoor): geocoding colleges for free: Wikidata P6392 (AISHE code) gives exact places for ~4,500; the public
+  Overpass server refuses big queries ("at capacity"); GeoNames IN.txt gives towns. Accept a town only when two address
+  words agree within 25 km, or the name is unique near the district centre.
+- 13 Dec (collegedoor site): a static site caches its JSON in the browser: add a hash of all data files to every data URL.
+- 13 Dec (collegedoor): pci.gov.in list pages return the whole list as JSON to the header `X-Requested-With: XMLHttpRequest`.
