@@ -469,6 +469,9 @@ Do not:
 - 13 Dec (collegedoor): AISHE (pdf.aishe.nic.in) API values are AES-encoded in the browser with a fixed passphrase from the
   public JS (no login): `crawl.py` `aishe_enc` in s1d-labs/collegedoor. nirfindia.org answers 403 to short User-Agents (also
   to the hub's probe): send a full Chrome UA, no probe. nmc.org.in answers GitHub runners.
+- 13 Dec (collegedoor): with one task and a `payload.kind` switch, pool jobs that started before a merge claim items of a
+  new kind and crash (`KeyError`), and each crash adds an attempt. Fail the item with a clear error for an unknown kind, and
+  expect a few failed attempts after each merge that adds a kind.
 ## cci, 13 Dec 2026: tender data for an investigation
 - `eprocure.bid_index`: `awarded_value` is mostly null; use `flags & 2` for an award and `left(tender_id,4)` for the year.
 - GePNIC org codes (MKTHO, CILHQ) are not in `tender_facts` / `org_index`; map them to a portal through `bid_projects` (pid).
