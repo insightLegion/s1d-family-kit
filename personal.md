@@ -459,6 +459,9 @@ Do not:
   transcripts >7 days deleted, cleanupPeriodDays 7; plugins superpowers, playwright (duplicate of the user MCP) and
   skill-creator (duplicate) disabled (backup ~/.claude/backups/settings.json.2026-12-13). NeVA e-Vidhan session
   (MLA questions) got a handover; MLA rows go into ws_trideep.legislative with house 'VS-<state>'.
+- 13 Dec (collegedoor): each `psql -d <db>` to a new database leaves an idle connection of the role open for about 3 minutes
+  after psql exits. A loop over all `ws_*` databases hit "too many connections for role" at the 9th. Scan at most 2 databases,
+  then wait until `pg_stat_activity` shows them closed.
 
 ## cci, 13 Dec 2026: tender data for an investigation
 - `eprocure.bid_index`: `awarded_value` is mostly null; use `flags & 2` for an award and `left(tender_id,4)` for the year.
