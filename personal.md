@@ -489,3 +489,9 @@ Do not:
 - 13 Dec (collegedoor): college websites from AISHE: many are dead or a server default page, some sit behind a Cloudflare
   check (a gate, rule 2). Record the reason per site; do not retry.
 - 13 Dec (collegedoor): Avanti Fellows (github, CC BY 4.0) has a counselling-name to AISHE-code crosswalk and state cutoffs.
+- 13 Dec (collegedoor site): a CSS `transition: transform` on an element that GSAP animates fights GSAP (stuck at scale 0).
+  Let GSAP own the property. Add `?v=<sha1[:8]>` to app.css/app.js in the build: browsers keep old copies.
+- 13 Dec (collegedoor site): a one-column grid needs `minmax(0, 1fr)`, not `1fr`: a wide table or nav makes `1fr` grow past
+  a phone screen. Check `scrollWidth > innerWidth` at 390 px for each page.
+- 13 Dec (collegedoor): automatic name matches of JoSAA institutes to AISHE gave 3 wrong pairs of 135 (IIT BHU, IIT ISM,
+  NIELIT). Keep a hand-checked name map for the national institutes and skip the ambiguous ones.
