@@ -450,3 +450,8 @@ Do not:
   must not run beside another big job. `/usr/bin/time` is not installed.
 - 13 Dec: a student classifier (argmax) under-counts a rare class (urban: recall 0.77, rate 6.5% vs teacher 8.2%).
   For counts, calibrate per stratum to the teacher rate, and check out of fold (OpenSansad `student.calibrate`).
+- 13 Dec: LS question text (LS 17-18, 95k PDFs, OCR) is already in scrape_hub `doc-ocr-parliament` (text files in the
+  hub bucket). Use it; do not fetch sansad.in PDFs again. OpenSansad tables go to ws_trideep schema `legislative` with
+  pointers to hub records only (trideep, 13 Dec: no duplicates of data other members have).
+- 13 Dec: an Opus review that shows the first coder's label anchors: it fixed urban over-calls but changed purpose on
+  only 4% (blind Opus disagreed on 25%). For a fair check, label blind. Repo renamed indic-legislative-research.
