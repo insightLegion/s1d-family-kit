@@ -512,3 +512,9 @@ Do not:
   "ITI" points with names (rural colleges OSM lacks); (2) college sites embed Google Maps (`!2d<lon>!3d<lat>`), about 4 of 9 live
   sites, home or contact page; (3) AISHE DCF PDFs that colleges post give lat/lon with the AISHE code (exact join; the form also
   has officers' phones, keep only the fields you need). A hub probe can get 403 while workers through the proxies get 200.
+- 14 Dec (collegedoor): pub.s1d.me shows HTML in a sandbox with no `allow-forms` and an opaque origin. A one-file page must:
+  inline its data (fetch shim), call `onsubmit` handlers on click/Enter itself, and wrap `history.replaceState` in try/catch.
+  A `<base href>` to a GitHub Pages copy keeps links working; Pages sends `Access-Control-Allow-Origin: *`.
+- 14 Dec (collegedoor): `pkill -f "<pattern>"` inside a Bash call matches that shell's own command line and kills it. Kill by PID.
+- 14 Dec (collegedoor): JEE shift cutoffs from crowd score counts (leave one shift out, 8 tiers): crowd score at the same upper share
+  plus a mean offset beats AlphaJEE v6a for April 2026 (1.43 vs 1.58 marks; 1.34 mixed with v6a), not for January (4.32 vs 2.76).
