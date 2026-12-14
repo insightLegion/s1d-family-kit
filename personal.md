@@ -508,3 +508,7 @@ Do not:
   words agree within 25 km, or the name is unique near the district centre.
 - 13 Dec (collegedoor site): a static site caches its JSON in the browser: add a hash of all data files to every data URL.
 - 13 Dec (collegedoor): pci.gov.in list pages return the whole list as JSON to the header `X-Requested-With: XMLHttpRequest`.
+- 14 Dec (collegedoor): campus coordinates for free: (1) the hub's `pmgsy-reports-facilities` has field-GPS "Degree College" and
+  "ITI" points with names (rural colleges OSM lacks); (2) college sites embed Google Maps (`!2d<lon>!3d<lat>`), about 4 of 9 live
+  sites, home or contact page; (3) AISHE DCF PDFs that colleges post give lat/lon with the AISHE code (exact join; the form also
+  has officers' phones, keep only the fields you need). A hub probe can get 403 while workers through the proxies get 200.
