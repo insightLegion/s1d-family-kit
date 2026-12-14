@@ -529,3 +529,8 @@ Do not:
   2023 lists drop leading zeros of institute and choice codes. WBJEE OR-CR: admissions.nic.in/wbjeeb/.../orcrreport.aspx?boardId=1341124/5/621 (2024/25/26), one GET.
 - 14 Dec (collegedoor): a pool runner job keeps the family code it checked out at its start (hours). New kinds fail there as
   "unknown kind": give new projects `reset_failed` and run Setup again after old jobs end.
+- 14 Dec (collegedoor): state cut-off PDFs (KCET, ACPC Gujarat, Gujarat UG medical, Bihar BCECEB) read best from `pdftotext -bbox`
+  word positions: a value goes to the nearest header column (right edge for right-aligned numbers). Wrapped cells are centred on
+  their row line, so a row takes as many wrapped lines below as it has above (ACPC, KEAM). Header words move between files of one
+  board ("Cat_Name"/"Cat_Code", "CATEGORYUR" merged): find columns from the data where you can. KCET lists include mock and
+  provisional rounds (read the title); old files can go 404 the same day. KEAM: key colleges by code, names change between years.
