@@ -518,3 +518,9 @@ Do not:
 - 14 Dec (collegedoor): `pkill -f "<pattern>"` inside a Bash call matches that shell's own command line and kills it. Kill by PID.
 - 14 Dec (collegedoor): JEE shift cutoffs from crowd score counts (leave one shift out, 8 tiers): crowd score at the same upper share
   plus a mean offset beats AlphaJEE v6a for April 2026 (1.43 vs 1.58 marks; 1.34 mixed with v6a), not for January (4.32 vs 2.76).
+- 14 Dec (collegedoor): MCC NEET-UG result PDFs (mcc.nic.in archive-ug, current-events-ug) parse well with pypdf layout text
+  (pdftotext -layout merges cells with one space). Split cells on 2+ spaces, then 3+ when a name has a double space; give wrapped
+  text to the column with the nearest centre; ranks can be fractional (13767.5). Round 2/3 files show every round side by side,
+  without the category of earlier seats: join each round's own file on rank. Some files have roll numbers: keep only totals.
+- 14 Dec (collegedoor): AlphaJEE's tools post to digiadvanced.com, which no longer exists (NXDOMAIN, 2026-12-14). Its research
+  site has only cutoff tables and one candidate's responses (not usable).
