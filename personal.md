@@ -524,3 +524,8 @@ Do not:
   without the category of earlier seats: join each round's own file on rank. Some files have roll numbers: keep only totals.
 - 14 Dec (collegedoor): AlphaJEE's tools post to digiadvanced.com, which no longer exists (NXDOMAIN, 2026-12-14). Its research
   site has only cutoff tables and one candidate's responses (not usable).
+- 14 Dec (collegedoor): MHT-CET cut-off PDFs (fe2026.mahacet.org lists 2023-2025, 2026 on cappublicdocs2026 blob) need pdftotext -layout:
+  pypdf drifts ~1 char per column. Categories can be empty in a stage: map each "(percentile)" to the nearest header centre.
+  2023 lists drop leading zeros of institute and choice codes. WBJEE OR-CR: admissions.nic.in/wbjeeb/.../orcrreport.aspx?boardId=1341124/5/621 (2024/25/26), one GET.
+- 14 Dec (collegedoor): a pool runner job keeps the family code it checked out at its start (hours). New kinds fail there as
+  "unknown kind": give new projects `reset_failed` and run Setup again after old jobs end.
