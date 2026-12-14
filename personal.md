@@ -534,3 +534,11 @@ Do not:
   their row line, so a row takes as many wrapped lines below as it has above (ACPC, KEAM). Header words move between files of one
   board ("Cat_Name"/"Cat_Code", "CATEGORYUR" merged): find columns from the data where you can. KCET lists include mock and
   provisional rounds (read the title); old files can go 404 the same day. KEAM: key colleges by code, names change between years.
+- 14 Dec (collegedoor): admissions.nic.in has a JSON service for every board's OR-CR: `.../ecounsapi/admissionapi/api/cmsservice.asmx/
+  getAgencyBoardInfo` (220 boards) and `getConfiguredORCRInfo?boardId=<agency3><board2><yy>21` with header `Content-Type:
+  application/json`; answer `{"d":"<json>"}` ("" = nothing published). Ranks >= 1e6 can come as "1.07888e+006" (digits lost).
+- 14 Dec (collegedoor): CLAT allotment PDFs end with an official "Cut-Off Rank Table" (seats, AIR and category-rank cut-off per
+  reservation): read only that, never the admit-card rows. IMU CET lists carry names: aggregate in memory, do not upload the PDF.
+  www.imu.edu.in omits its Entrust DV TLS Issuing RSA CA 2 intermediate: ship the public PEM and pass it to ca_bundle().
+- 14 Dec (collegedoor): MP DTE OPCL PDFs come in 3 tables in 3 years; a fixed "below the header" y cut dropped the first wrapped
+  line on pages where the table starts higher and shifted every later fragment by one row. Take the header bottom per page.
