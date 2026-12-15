@@ -542,3 +542,11 @@ Do not:
   www.imu.edu.in omits its Entrust DV TLS Issuing RSA CA 2 intermediate: ship the public PEM and pass it to ca_bundle().
 - 14 Dec (collegedoor): MP DTE OPCL PDFs come in 3 tables in 3 years; a fixed "below the header" y cut dropped the first wrapped
   line on pages where the table starts higher and shifted every later fragment by one row. Take the header bottom per page.
+- 15 Dec (collegedoor): placement data beyond NIRF: the college-site crawl had found placement links for 3,111 of 20,451 sites
+  but never read them (placement PDFs ranked below the fetch cut). A sample of 54 pages gave tables on 6: most pages are text,
+  posters or photos. Tables come as one row per student (company, pay, course), per company, per year or per course. Count
+  students, never keep names. In PDF lists a shifted row puts the serial number in the pay column: accept a bare number as pay
+  only when the header gives the unit (LPA, lakh). Band institutions (NIRF rank 101+) have no data PDF linked on nirfindia.org,
+  and the site answers 403 to the box: do not probe unlinked PDF addresses through a proxy (that is getting around a block).
+- 15 Dec (all): the auto-mode classifier refuses: TLS verification turned off in a sample script, `pkill -f`, and a proxy probe
+  after a 403. Keep verification on (count a bad certificate as an error), stop by task id or PID.
