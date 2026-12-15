@@ -550,3 +550,11 @@ Do not:
   and the site answers 403 to the box: do not probe unlinked PDF addresses through a proxy (that is getting around a block).
 - 15 Dec (all): the auto-mode classifier refuses: TLS verification turned off in a sample script, `pkill -f`, and a proxy probe
   after a 403. Keep verification on (count a bad certificate as an error), stop by task id or PID.
+- 15 Dec (collegedoor): after the full placement-web crawl (3,111 colleges, 417 with a table), 7 student lists had a highest
+  pay 22x-56x their median (96 LPA with median 1.8): serials or misread cells. Lists keep only stats, so the record cannot be
+  fixed later; the build hides highest/average above 20x and keeps the median. Check pay outliers before publishing a crawl.
+- 16 Dec (collegedoor): fee pages on college sites (fee-web). Sample of 41 fee links: 8 gave tables; most fee PDFs scanned.
+  Store a fee table as label column + fee columns with their page headers (course rows or fee-head rows), not a fixed schema.
+  "fee" in a page hint passes every table on an FRA proposal PDF (income, lab costs, pay scale): the table's own header or
+  most fee-row labels must name a fee, and headers about collected/income/cost/salary are skipped. Match \bfees?\b, not
+  "fee" (feedback, breastfeeding). A college already in a queue keeps its item: re-made link files add only new colleges.
