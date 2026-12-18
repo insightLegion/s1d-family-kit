@@ -558,3 +558,88 @@ Do not:
   "fee" in a page hint passes every table on an FRA proposal PDF (income, lab costs, pay scale): the table's own header or
   most fee-row labels must name a fee, and headers about collected/income/cost/salary are skipped. Match \bfees?\b, not
   "fee" (feedback, breastfeeding). A college already in a queue keeps its item: re-made link files add only new colleges.
+
+## 10. Put an app on apps.s1d.me (Coolify), step by step (trideep, 18 Dec 2026)
+
+The team doc is `/usr/local/share/team-docs/27-apps.md`. These are the exact steps on the screens of Coolify v4.7.12, done once
+from start to finish with a pasted Dockerfile. This repo is public: write no password, key or access code here.
+
+### 10.1 Sign in
+
+1. Open https://apps.s1d.me. The team sign-in page (id.s1d.me, "Sign in to the team") opens first. The first load can take
+   10 seconds or more with only the background picture: wait for the form.
+2. Type the username (`trideep`, not the email). Press Enter. The password box comes on the next screen.
+3. Type the password. Press **Continue**.
+4. Coolify then shows its own login page with Email and Password. **Do not fill these in.** Click **Id.S1d.Me** below
+   "Or continue with".
+5. On the first sign-in, pick the team **members**. Later, the top left corner must show `members`.
+6. Close the pop-ups ("Love Coolify?", "No notifications enabled"). They can cover buttons.
+
+### 10.2 Before you start
+
+- The app must listen on one port on all addresses (`0.0.0.0` or `:80`), not only on `localhost`.
+- Test the image in the box first: `docker build -t x . && docker run --rm -p 127.0.0.1:8899:80 x`, then `curl -I localhost:8899`.
+  A Dockerfile with `COPY <<'EOF'` needs BuildKit: `sudo apt install docker-buildx`.
+- Pick the name: `<app>-trideep.s1d.me`. Other names get no DNS record. A short name such as `<app>.s1d.me` needs Sarthak.
+
+### 10.3 Make the app
+
+1. **Projects** (left) > **trideep** > **production** > add a new resource. The page "Choose a resource" opens.
+2. Click the row of the type:
+   - **Dockerfile**: paste one file, no Git. It cannot `COPY` files from a repo, only files written inside it.
+   - **Public Git Repository**: paste the repo address.
+   - **Private Git Repository (with Deploy Key)** or **Git Repository (with GitHub App)**: for a private repo.
+   - **Docker Image** or **Docker Compose**: for a ready image or more than one container.
+3. For Dockerfile: paste the text in the editor. Check that the indents did not change. Click **Create Application**.
+   This does not start the app; the status is "Exited" until the first deploy.
+4. On **General**, change **Name** from `dockerfile-<random>` to the app name. Click **Save changes** in the bar that appears.
+   Without that click the change is lost.
+
+### 10.4 Set the address
+
+1. Open **Domains** (left). There is one row with a random `sslip.io` address.
+2. Click **...** at the end of the row > **Edit**.
+3. **Protocol**: `http`. Keep it `http`: Cloudflare gives visitors https, and `https` here stops the app from answering.
+4. **Domain**: only the host name, `<app>-trideep.s1d.me`, without `http://`.
+5. **Port**: leave it empty if the "Internal port" column shows the right port (it comes from `EXPOSE`). If not, type the port.
+6. Click **Save**. Wait for "Domain updated" and the green "DNS matches".
+
+### 10.5 Add secrets and settings
+
+1. Open **Environment Variables** (left) > **+ Add**.
+2. Type **Name** and **Value**.
+3. For a secret, change **Build time** to **Not available during build**. Otherwise the value can stay in the image.
+4. Keep **Runtime** on "Available in the container".
+5. If the value contains `$`, change **Interpolation**, or Coolify replaces the `$...` part.
+6. Click **Add Variable**. Do this again for each one.
+7. Keep "Environment values in logs" on **Hide all values**.
+
+The app can reach the internet and the team Postgres (host `172.18.0.1`, port 5432). It cannot reach this box, so data must come
+from the bucket, the database, or the image. Give it a read-only key.
+
+### 10.6 Deploy and check
+
+1. Click **Deploy** (top right). The log page opens. Wait for **Finished** and "Rolling update completed".
+2. The status must be **Running**. "(no healthcheck)" beside it is normal if you did not set one.
+3. Open **Runtime Logs** to see the output of the app itself. A deploy can finish while the app still has an error.
+4. **Wait about 3 minutes before you open the address.** Until the DNS record exists, it shows "nothing lives here", and Cloudflare
+   can keep that 404 for some minutes for each file you asked for. If one file stays 404, wait and reload.
+5. Open `https://<app>-trideep.s1d.me` in a private window. The team sign-in must come first. Then sign in and test the app.
+6. From the box: `curl -s -o /dev/null -w '%{http_code}\n' https://<app>-trideep.s1d.me`. `302` = live behind the sign-in,
+   `404` = no DNS record yet, or a wrong name.
+
+### 10.7 Change it later
+
+- A change to the Dockerfile, a variable or the domain works only after you save it and click **Redeploy**.
+- Only signed-in team members can open the app. A public app (no sign-in) is not available yet.
+- To remove it: **Danger Zone** (left). The DNS record goes too. (Not tested.)
+
+### 10.8 When it does not work
+
+| You see | Cause | Do this |
+|---|---|---|
+| "nothing lives here" | The DNS record is not there yet, or the name is wrong | Wait 3 minutes; check the name in Domains |
+| The address never answers | The domain is `https`, or the port is wrong | Set `http`; check "Internal port" |
+| The status goes back to "Exited" | The app stopped | Read Runtime Logs |
+| The app says that a key or variable is missing | The variable is not set, or you did not redeploy | Check Environment Variables, then Redeploy |
+| Coolify asks for an email and password | This is Coolify's own login | Click **Id.S1d.Me** |
