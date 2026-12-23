@@ -248,6 +248,18 @@ ask only when a choice is truly trideep's (money, publishing, deleting data, a r
   - Speed: respect the hub's speed limits and the target's load (`threads` 1-2 for small government servers).
 - **End of each shift**: a short summary for trideep: what ran, what was found, what trideep must do, and what to tell
   Sarthak or other members (as ready-to-send text).
+- **Cleanup at the end of every task** (trideep, 23 Dec 2026). Do these steps before the final summary:
+  1. Stop your own background tasks, monitors and wait loops (`TaskStop`), then check with
+     `pgrep -u trideep -af 'until |sleep |python3|tail -f'`. Stop only your own processes. Other sessions' jobs stay
+     (for example `ssh dhanush ... form20`).
+  2. A wait loop must not match itself: `until ! pgrep -f 'python3 x.py'` finds its own command line and never ends
+     (citylaws, 23 Dec: two loops ran 30 minutes). Wait on the PID (`while kill -0 $PID`) or on a line in the log.
+  3. Delete temp files and duplicate copies that the task made: scratch scripts, old runs of an output (`run.log`,
+     `*.bak`, `*.old`, `/tmp/<task>*`), copies of a file under a second name. Keep the newest output, the files the
+     report links to, and originals (section 8, restricted folder). Look at each file before you delete it.
+  4. Test what you made before you finish: run each script once on the real input, and the self-check or test if one
+     exists. Check that the numbers in the report match the output files.
+  5. `git status` is clean in each repo you touched: committed and pushed, or listed in `.gitignore`.
 - **Token use and compute**: keep both low. Use the ponytail skills (`/ponytail` and its review/audit skills) for code
   and for answers: the simplest thing that works, short replies, no long tool output (filter with `head`, `grep`, SQL
   aggregates). Read only the part of a file you need.
