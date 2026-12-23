@@ -188,6 +188,28 @@ personal.md is the memory that carries over from one session to the next. The re
 - Publish (after the yes): `pub publish FILE --title T --slug <family>-<id>` (password item by default); `pub list`,
   `pub show SLUG`, `pub rm SLUG`. Never `--public` or `--listed` unless asked. Short notes for the team: ask first.
 
+### 7.1 Named results: private first (trideep, 23 Dec 2026)
+
+- A named result is any finding, table or page that names an official, an MP, a contractor who is a person, or a private person.
+- Named results are private by default: a private repo, the bucket's `restricted/` folder, or a page behind the team sign-in.
+  Never a public repo, a public page or a team report.
+- A named result becomes public only in some cases, and only when trideep, Sarthak and the board agree (a decision on the card).
+  The session never makes one public on its own.
+- Every card prompt carries this rule.
+
+### 7.2 Personal data: keep, hash or remove (trideep, 21 Dec 2026)
+
+- Keep: ID numbers (PAN, voter ID, account, policy and folio numbers), rows about relatives (spouse, dependents, HUF) and their
+  assets, as the source publishes them.
+- Hash, do not remove: phone numbers and e-mail addresses become keyed tokens (`[phone#<12 hex>]`, `[email#<12 hex>]`, HMAC-SHA256).
+  The same value always gives the same token, so rows still join. trideep can unlock a token for private use with the key.
+- The key: a random 32-byte secret in a mode-600 file outside every repo, passed to a loader in an environment variable. Never
+  print it, commit it, or post it on the board; give it to a teammate only privately (a file only that person can read).
+  A loader stops when the key is missing.
+- A phone match needs a phone label as a whole word (mobile, phone, tel, ph, cell) or `+91`: a bare 10-digit regex also eats
+  account, part, policy and plot numbers. Count the tokens per run and keep the count in the table's metadata.
+- First use: Sansad MCP `mp_records` (loader 13, 21 Dec). Nikish decides what the MCP shows (card #175).
+
 ## 8. Autonomous work (trideep, 14 Nov 2026)
 
 trideep often gives one prompt and goes to sleep. Work alone until the goal is done, choose the best next step yourself, and
