@@ -33,13 +33,28 @@ to CERT-In instead of a leak. So they stay. What a session *can* do with a sensi
 ## 1. The box (dev-vps-3)
 
 - Incus container, Ubuntu 24.04, on the team server dev-vps-3 (OVH Mumbai since 2026-11-12: the box has an Indian IP, checked 11 Dec). Used only by trideep. `sudo` without a password.
-- **8 CPU, 12 GB RAM** (the kernel kills processes above that), **80 GB disk** (check with `sudo du -xsh /`; `df` shows the shared
-  pool). Keep heavy jobs within that: no more than a few parallel downloads or Playwright browsers.
+- **8 CPU, 12 GB RAM** (the kernel kills processes above that), **150 GB disk** (since 21 Dec 2026; check with `sudo du -xsh /`; `df` shows
+  the shared pool). No swap: run one heavy step at a time (a dashboard build peaks at ~4.5 GB), stop local test servers after a
+  check, and put OCR and other heavy compute on Dhanush's machine (section 1.1).
+- **Never stop or disable `code-server@trideep`** (VS Code in the browser; trideep, 21 Dec 2026). To save RAM, stop only the MCP
+  processes (playwright, stealth-browser) under its Claude session. Each editor ignores `~/OpenSansad/private` in its Git view
+  (`git.ignoredRepositories`): its log once grew past 2.6 GB.
 - Outbound internet only, from the server's shared public IP. No inbound, no private ranges, no mail ports.
 - India-only sites time out or answer 403 from here: use `myproxy run CMD`, `myproxy curl URL`, `myproxy release`.
 - Long jobs: `tmux`. Python: one venv per project under `~/.venvs/<name>` (medical-procurement: `~/.venvs/mp`; `cr` has no LocalHub).
 - Temporary files: the session scratchpad, not the repo and not `/tmp` by default.
 - Status for the team page: `mystatus "text"` when the task changes.
+
+### 1.1 Other machines and storage (trideep, 21-22 Dec 2026)
+
+| Place | Use it for | Limits |
+|---|---|---|
+| **Dhanush's machine** (`ssh dhanush`, lent to trideep; 64 cores, 247 GB RAM, 484 GB disk, Mumbai) | Heavy compute: OCR, PDF reads, big re-reads | Up to 150 GB RAM and 60 cores for my jobs, `nice 19`, `TMPDIR=/dev/shm` (the NeVA service keeps priority). **No keys or tokens there** (its `~/README.txt`), so results go to the bucket from the box. One folder per project in its home; `form20/` belongs to the Form 20 session. Do not change the shared `~/venv`. |
+| **Hub advance-5** (`a5`) | Short scratch jobs next to the team database | 200 GB per person. It filled to 100 % on 21 Dec with finished crawls and was emptied into the bucket: keep it near empty. Its bucket key reads but cannot write since 21 Dec (board #191, Sarthak): upload from the box. `a5 run` needs a folder under `/hub/trideep/work`. |
+| **Bucket** `s1d-labs-trideep` | Finished data, PDFs, layer caches | The cap is `B2_CAP_GB` in `b2-box.env`: 1,500 GB (the docs say 500); ~850 GB used on 21 Dec. `mybucket put` counts the whole bucket first (minutes); for many small uploads use `aws s3 cp` with `eval "$(mybucket env --box)"`. |
+
+Move finished outputs to the bucket, check the sizes, then delete the hub or Dhanush copy. When two versions of a file differ,
+keep both (the second as `NAME.hub-YYYYMMDD`).
 
 ### Team page privacy for personal work (trideep, 5 Dec 2026)
 
@@ -80,6 +95,12 @@ to CERT-In instead of a leak. So they stay. What a session *can* do with a sensi
   private notes, no names of individuals. Plain `git` + `gh repo create insightLegion/<name> --public`.
 - **Accounts**: git user `Trideep`, GitHub `insightLegion`, `gh` already signed in on the box. Family repos are public
   (`s1d-labs/<family>`). The GitHub MCP server in Claude Code can fail ("Authorization header"): use `gh` instead.
+
+### 2.1 Board practice (trideep, 16 Dec 2026)
+
+- The board (board.s1d.me) is for overall goals, the ideas stage and critical items. Do not add a card per layer, fix or rebuild:
+  comment on the umbrella card (OpenSansad sources: #75) at milestones only, one or two lines with numbers.
+- Card prompts for new sessions and their repos: section 11.
 
 ## 3. Files: bucket, OCR
 
@@ -181,11 +202,17 @@ ask only when a choice is truly trideep's (money, publishing, deleting data, a r
   repos and dumps that others published openly, company registries already in the hub (mca, gepnic, gem), court orders, CAG
   audit reports, assembly questions, news. Check the hub first (section 4) so nothing is scraped twice.
 - **Tools**: install what the goal needs (pip/npm packages, CLIs, Playwright browsers, skills, MCP servers, plugins, GitHub
-  tools) in the box, within its 12 GB RAM and 80 GB disk. Prefer well-known, maintained tools. No paid services without asking.
+  tools) in the box, within its 12 GB RAM and 150 GB disk. Prefer well-known, maintained tools. No paid services without asking.
 - **Manual scraping on trideep's PC**: when a site blocks the box, try the legitimate routes first: the Indian proxy
   (`myproxy`), the pool's `proxy="IN"`, slower speed, the Wayback Machine, another public page or export of the same data.
   Logins, OTPs and captchas are never bypassed. If it still does not work, write the exact steps trideep can do
   by hand on the local PC (browser, export), and say so at the end of the session.
+- **Jugaad is allowed** (trideep, 16 Dec 2026): for a hard-to-reach public source, use an inventive workaround without asking: a
+  normal browser user agent, `myproxy` / `proxy="IN"`, mirrors, the web archive (`archive` db), team buckets, other people's
+  public copies, OCR of a simple public captcha. Say in the report what was used. Never a login, token or paywall bypass.
+- **Expired certificates on official sites** (trideep, 18 Dec 2026): continue and download. Relax the check for that one host
+  only, for public downloads only, never when a login or key is sent; note the unverified connection in the layer notes.
+- **Paid tools** (Monid, set up 15 Dec 2026): `discover` and `inspect` are free; ask trideep before every paid `run`.
 - **Limits that stay** (Sarthak's rules and team doc 08 win over "do everything"):
   - **Security testing**: full active testing is fine on systems trideep or s1d-labs own or run (the box, our own apps and
     infra): scanners, header/TLS/CORS/cookie/CSP checks, fuzzing, exploit validation, port scans. For third-party scrape
@@ -202,7 +229,7 @@ ask only when a choice is truly trideep's (money, publishing, deleting data, a r
 - **Token use and compute**: keep both low. Use the ponytail skills (`/ponytail` and its review/audit skills) for code
   and for answers: the simplest thing that works, short replies, no long tool output (filter with `head`, `grep`, SQL
   aggregates). Read only the part of a file you need.
-- **Subagents**: use them when they save tokens or time: large parallel work (a new source, a broad research question).
+- **Subagents** run on Sonnet (`model: "sonnet"`; trideep, 17 Dec 2026, "for now"). Use them when they save tokens or time: large parallel work (a new source, a broad research question).
   Short exact brief that points to this file and the repo's CLAUDE.md; one or two at a time; stop them when their part is
   done; merge their PRs yourself. Small or sequential work: do it yourself.
 - **Reviews and audits**: after `/ponytail-review` or `/ponytail-audit`, fix every finding yourself in small PRs (most
@@ -472,6 +499,10 @@ Do not:
 - 13 Dec (collegedoor): with one task and a `payload.kind` switch, pool jobs that started before a merge claim items of a
   new kind and crash (`KeyError`), and each crash adds an attempt. Fail the item with a clear error for an unknown kind, and
   expect a few failed attempts after each merge that adds a kind.
+- 16-22 Dec (OpenSansad, trideep): keep every row and source (split a file past GitHub's 100 MB into parts; never drop data
+  for size). A dashboard tab shows only after all its data is in, under the loader. Named research stays in the private repo
+  and behind the team sign-in, never on a public host. For the Sansad MCP, Nikish decides what it shows (card #175).
+
 ## cci, 13 Dec 2026: tender data for an investigation
 - `eprocure.bid_index`: `awarded_value` is mostly null; use `flags & 2` for an award and `left(tender_id,4)` for the year.
 - GePNIC org codes (MKTHO, CILHQ) are not in `tender_facts` / `org_index`; map them to a portal through `bid_projects` (pid).
@@ -603,6 +634,9 @@ from start to finish with a pasted Dockerfile. This repo is public: write no pas
 4. **Domain**: only the host name, `<app>-trideep.s1d.me`, without `http://`.
 5. **Port**: leave it empty if the "Internal port" column shows the right port (it comes from `EXPOSE`). If not, type the port.
 6. Click **Save**. Wait for "Domain updated" and the green "DNS matches".
+7. **A second name** (Coolify v4.7.13, 21 Dec 2026: sansad.s1d.me for the app `sansad`): Domains > **+ Add Domain** > Protocol
+   `http`, Domain `<name>`, Port `80` > **Save**, then **Redeploy**. Coolify also adds `www.<name>` by itself. The app answers on
+   the new name after the restart (the first minute shows "The dashboard is starting").
 
 ### 10.5 Add secrets and settings
 
@@ -643,3 +677,26 @@ from the bucket, the database, or the image. Give it a read-only key.
 | The status goes back to "Exited" | The app stopped | Read Runtime Logs |
 | The app says that a key or variable is missing | The variable is not set, or you did not redeploy | Check Environment Variables, then Redeploy |
 | Coolify asks for an email and password | This is Coolify's own login | Click **Id.S1d.Me** |
+
+## 11. Card prompts for new sessions (trideep, 23 Dec 2026)
+
+Each card that trideep took on 23 Dec has its own repo (private, under `insightLegion`, cloned to `~/work/<repo>`) and a start
+prompt. A new session opens the repo folder, reads this file first, then the repo's README (the brief and the prompt).
+
+| Card | Work | Repo |
+|---|---|---|
+| #122 | Janaagraha 1: city laws, policies, guidelines, notifications | `citylaws` |
+| #155, #123 | Janaagraha 2: a city's spending chain, plan to payment (Bengaluru first, with ronik) | `cityspend` |
+| #13 | My Area: one page per ward (Delhi MCD first) | `myward` |
+| #25 | Bihar polling booths 2025 against 2018 | `boothdiff` |
+| #16 | Investigation harness: the Aurobindo Marg case as the first test | `casebench` |
+| #14 | Web health lane A: daily passive report from the archive | `webhealth` |
+| #12 | Data health: an owner for each stale family | `famwatch` |
+| #20 | Disk growth rate of scrape_hub and the civic reload | `diskwatch` |
+
+Rules for these sessions:
+- Move the card to Doing at the start; comment at milestones only (section 2.1); Review when a result is ready.
+- Results that name officials or private persons stay in the private repo or `restricted/`; team reports name no individual.
+- Heavy work goes to Dhanush's machine, files to the bucket (section 1.1). Database: at most 2 connections (section 5).
+- Janaagraha is a partner: a draft for them goes to trideep first, never straight to them.
+
