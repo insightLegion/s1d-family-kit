@@ -680,7 +680,7 @@ from the bucket, the database, or the image. Give it a read-only key.
 
 ## 11. Card prompts for new sessions (trideep, 23 Dec 2026)
 
-Each card that trideep took on 23 Dec has its own repo (private, under `insightLegion`, cloned to `~/work/<repo>`) and a start
+Each card that trideep took on 23 Dec has its own repo under `insightLegion` (clone it from GitHub) and a start
 prompt. A new session opens the repo folder, reads this file first, then the repo's README (the brief and the prompt).
 
 | Card | Work | Repo |
@@ -696,7 +696,6 @@ prompt. A new session opens the repo folder, reads this file first, then the rep
 
 Rules for these sessions:
 - Move the card to Doing at the start; comment at milestones only (section 2.1); Review when a result is ready.
-- Results that name officials or private persons stay in the private repo or `restricted/`; team reports name no individual.
 - Heavy work goes to Dhanush's machine, files to the bucket (section 1.1). Database: at most 2 connections (section 5).
 - Janaagraha is a partner: a draft for them goes to trideep first, never straight to them.
 
